@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Min-Wen Hsiao | Analytics Engineer</title>
+  <meta name="description" content="Min-Wen Hsiao, analytics engineer. A self-serve analytics platform that turns hotel call recordings, voice-assistant logs and guest-web events into dashboards, PDF reports and slide decks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Min-Wen Hsiao | Analytics Engineer" />
+  <meta property="og:description" content="Raw recordings in, clear reports out: a self-serve analytics platform for hotel teams." />
+  <meta name="theme-color" content="#102c4c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102c4c'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='700' fill='%23ffca6b' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --ink: #11243c;
+      --muted: #56657a;
+      --line: #d9e0e8;
+      --paper: #f7f9fc;
+      --card: #ffffff;
+      --accent: #0a7f77;
+      --accent-soft: #e6f2f1;
+      --navy: #102c4c;
+      --navy-soft: #1c3d63;
+      --gold: #ffca6b;
+      --gold-soft: #fff4dc;
+      --blue-soft: #eaf0fb;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { max-width: 100%; }
+    a { color: inherit; }
+    a:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: var(--radius); z-index: 100; }
+    .skip:focus { left: 12px; }
+
+    /* Navigation */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(247, 249, 252, .88); backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid transparent; }
+    .site-header.is-solid { border-bottom-color: var(--line); }
+    nav { display: flex; justify-content: space-between; align-items: center; height: 68px; font-size: .92rem; }
+    .brand { font-weight: 800; letter-spacing: .06em; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .links { display: flex; align-items: center; gap: 26px; }
+    .links a { text-decoration: none; color: var(--muted); font-weight: 600; }
+    .links a:hover { color: var(--ink); }
+    .links .nav-cta { color: #fff; background: var(--navy); padding: 8px 14px; border-radius: var(--radius); }
+    .links .nav-cta:hover { color: #fff; background: var(--navy-soft); }
+
+    /* Shared type */
+    .eyebrow { color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, h4 { margin: 0; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.02; letter-spacing: -.055em; margin: 16px 0 24px; }
+    h1 em { color: var(--accent); font-style: normal; }
+    h2 { font-size: clamp(1.9rem, 3.8vw, 3.05rem); letter-spacing: -.04em; line-height: 1.08; margin: 10px 0 22px; max-width: 820px; }
+    h3 { font-size: 1.24rem; letter-spacing: -.02em; line-height: 1.25; }
+    h4 { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+    p { margin: 0; }
+    .intro { max-width: 740px; color: var(--muted); font-size: 1.1rem; }
+    section { padding: 92px 0; border-top: 1px solid var(--line); }
+
+    /* Buttons */
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: var(--radius); text-decoration: none; font-weight: 750; transition: transform .15s ease, background-color .15s ease, border-color .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #086c65; }
+    .btn.secondary { color: var(--navy); border: 1px solid var(--line); background: #fff; }
+    .btn.secondary:hover { border-color: #b9c5d3; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.35fr .65fr; gap: 56px; align-items: center; padding: 76px 0 84px; }
+    .lede { max-width: 660px; font-size: 1.2rem; color: var(--muted); }
+    .profile-card { background: var(--navy); color: #fff; padding: 34px; box-shadow: 18px 18px 0 var(--gold); }
+    .monogram { display: grid; place-items: center; width: 88px; height: 88px; border: 1px solid #7290ad; border-radius: 50%; font-size: 1.5rem; font-weight: 800; letter-spacing: .02em; margin-bottom: 44px; }
+    .profile-card strong { display: block; font-size: 1.3rem; letter-spacing: -.02em; }
+    .profile-card .role-meta { color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-top: 6px; }
+    .profile-card p { color: #d6e2ec; margin-top: 18px; }
+    .profile-card ul { list-style: none; padding: 18px 0 0; margin: 22px 0 0; border-top: 1px solid #34557a; color: #d6e2ec; font-size: .92rem; }
+    .profile-card li { padding: 3px 0; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: var(--card); margin-bottom: 92px; }
+    .stat { padding: 26px 28px; border-left: 1px solid var(--line); }
+    .stat:first-child { border-left: 0; }
+    .stat b { display: block; font-size: 2.5rem; line-height: 1; letter-spacing: -.05em; color: var(--navy); }
+    .stat span { display: block; margin-top: 10px; font-weight: 700; }
+    .stat small { display: block; color: var(--muted); font-size: .86rem; margin-top: 2px; }
+
+    /* Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+    .card { background: var(--card); padding: 28px; border: 1px solid var(--line); }
+    .card .num { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .13em; }
+    .card h3 { margin: 20px 0 10px; }
+    .card p { color: var(--muted); }
+
+    /* Platform */
+    .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 40px; }
+    .product { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: 28px; }
+    .product:nth-child(2) { border-top-color: #2e9e6b; }
+    .product:nth-child(3) { border-top-color: #4f62c9; }
+    .product:nth-child(4) { border-top-color: #e09a2b; }
+    .product-head { display: flex; align-items: baseline; gap: 12px; }
+    .product-code { font-size: .78rem; font-weight: 800; letter-spacing: .13em; color: var(--muted); }
+    .product > p { color: var(--muted); margin-top: 8px; }
+    .product dl { margin: 20px 0 0; display: grid; grid-template-columns: 92px 1fr; gap: 10px 16px; font-size: .93rem; }
+    .product dt { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+    .product dd { margin: 0; }
+
+    /* Architecture */
+    .arch { margin-top: 56px; background: var(--navy); color: #fff; padding: 34px; }
+    .arch-head { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+    .arch-head h3 { font-size: 1.3rem; }
+    .arch-head p { color: #b9cadb; font-size: .92rem; }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; }
+    .stage { position: relative; background: rgba(255, 255, 255, .06); border: 1px solid #34557a; padding: 18px; }
+    .stage::after { content: ""; position: absolute; top: 50%; right: -20px; width: 12px; height: 12px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); transform: translateY(-50%) rotate(45deg); }
+    .stage:last-child::after { display: none; }
+    .stage h4 { color: var(--gold); }
+    .stage ul { list-style: none; padding: 0; margin: 14px 0 0; font-size: .9rem; color: #dbe6f0; }
+    .stage li { padding: 5px 0; border-top: 1px solid rgba(255, 255, 255, .09); }
+    .stage li:first-child { border-top: 0; }
+
+    /* Case studies */
+    .case { background: var(--card); border: 1px solid var(--line); padding: 34px; }
+    .case + .case, .case-grid { margin-top: 18px; }
+    .case.featured { background: var(--accent-soft); border-color: #c9dedd; margin-top: 40px; }
+    .case-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .case-top > *, .kpis > *, .panels > *, .flow > *, .products > *, .case-grid > * { min-width: 0; }
+    .case h3 { font-size: 1.7rem; letter-spacing: -.035em; margin: 10px 0 14px; }
+    .case-grid .case h3 { font-size: 1.35rem; }
+    .case p { color: var(--muted); }
+    .case p + p { margin-top: 12px; }
+    .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; }
+    .steps li { counter-increment: step; position: relative; padding: 0 0 16px 44px; color: var(--muted); }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: #fff; font-size: .8rem; font-weight: 800; }
+    .steps li::after { content: ""; position: absolute; left: 13px; top: 32px; bottom: 2px; width: 2px; background: #c3d7d6; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li:last-child::after { display: none; }
+    .steps b { color: var(--ink); }
+    .decisions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 34px; }
+    .decision { background: #fff; border: 1px solid #c9dedd; padding: 22px; }
+    .decision b { display: block; margin-bottom: 6px; }
+    .decision span { color: var(--muted); font-size: .95rem; }
+    .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .case-grid .case { margin-top: 0; display: flex; flex-direction: column; }
+    .case-grid .case:nth-child(1) { background: var(--gold-soft); border-color: #f0dfb6; }
+    .case-grid .case:nth-child(2) { background: var(--blue-soft); border-color: #cfdaf0; }
+    .tags { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { display: inline-block; border: 1px solid #b7c2cf; padding: 3px 10px; border-radius: 99px; color: var(--muted); font-size: .76rem; font-weight: 600; background: rgba(255, 255, 255, .55); }
+    .also { margin-top: 18px; padding: 26px 34px; border: 1px solid var(--line); background: var(--card); display: grid; grid-template-columns: 180px 1fr; gap: 24px; }
+    .also ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 32px; color: var(--muted); font-size: .95rem; }
+    .also b { color: var(--ink); }
+
+    /* Dashboard mock */
+    .mock { background: #fff; border: 1px solid #c9dedd; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(16, 44, 76, .45); }
+    .mock-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: #f1f5f9; border-bottom: 1px solid var(--line); font-size: .78rem; color: var(--muted); font-weight: 700; }
+    .mock-bar i { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
+    .mock-bar > span:not(.sample) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mock-bar .sample { margin-left: auto; flex: none; white-space: nowrap; background: var(--gold-soft); color: #6b5521; border: 1px solid #ecd9a8; padding: 2px 9px; border-radius: 99px; font-size: .7rem; letter-spacing: .04em; }
+    .mock-body { padding: 16px; display: grid; gap: 12px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .kpi, .panel { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+    .kpi small, .panel small { display: block; color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .kpi b { display: block; font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.2; margin-top: 4px; color: var(--navy); }
+    .panels { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 10px; }
+    .donut-wrap { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .donut { width: 84px; height: 84px; flex: none; }
+    .legend { list-style: none; margin: 0; padding: 0; font-size: .74rem; color: var(--muted); }
+    .legend li { display: flex; align-items: center; gap: 6px; padding: 1px 0; }
+    .legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+    .hbars { margin-top: 10px; display: grid; gap: 7px; font-size: .74rem; color: var(--muted); }
+    .hbar { display: grid; grid-template-columns: 96px 1fr 30px; align-items: center; gap: 8px; }
+    .hbar span:nth-child(2) { height: 8px; background: #edf2f7; border-radius: 99px; overflow: hidden; }
+    .hbar span:nth-child(2) i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+    .hbar span:last-child { text-align: right; font-weight: 700; color: var(--ink); }
+    .hours { display: flex; align-items: flex-end; gap: 3px; height: 84px; margin-top: 12px; border-bottom: 1px solid var(--line); }
+    .hours i { flex: 1; background: #9fd0cc; border-radius: 2px 2px 0 0; min-height: 2px; }
+    .hours i.peak { background: var(--accent); }
+    .axis { display: flex; justify-content: space-between; font-size: .66rem; color: var(--muted); margin-top: 4px; }
+    .mock-note { font-size: .82rem; color: var(--muted); margin-top: 12px; }
+
+    /* Engineering */
+    .eng { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+    .eng .card { border-top: 3px solid var(--navy); }
+    .eng .card h3 { margin-top: 0; }
+    .eng .card code { font: 600 .84em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #eef2f7; padding: 1px 5px; border-radius: 4px; color: var(--navy); }
+
+    /* Capabilities */
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+    .skill { background: var(--card); padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+    .skill b { display: block; margin-bottom: 6px; }
+    .skill span { color: var(--muted); font-size: .92rem; }
+    .stack { margin-top: 18px; border: 1px solid var(--line); background: var(--card); }
+    .stack-row { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 18px 26px; border-top: 1px solid var(--line); align-items: center; }
+    .stack-row:first-child { border-top: 0; }
+    .stack-row div { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Contact */
+    .contact { background: var(--navy); color: #fff; border-top: 0; }
+    .contact .eyebrow { color: var(--gold); }
+    .contact p { color: #d6e2ec; max-width: 640px; font-size: 1.1rem; }
+    .contact .btn.primary { background: var(--gold); color: var(--navy); }
+    .contact .btn.primary:hover { background: #ffd98f; }
+    footer { padding: 28px 0 40px; font-size: .86rem; color: var(--muted); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    footer p { max-width: 620px; }
+
+    @media (max-width: 1000px) {
+      .flow { grid-template-columns: 1fr; gap: 24px; }
+      .stage::after { top: auto; bottom: -19px; right: 50%; transform: translateX(50%) rotate(135deg); }
+      .case-top { grid-template-columns: minmax(0, 1fr); }
+      .case-grid, .eng { grid-template-columns: 1fr 1fr; }
+      .case-grid .case:last-child { grid-column: 1 / -1; }
+      .skills { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 780px) {
+      .links a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 44px; padding: 48px 0 64px; }
+      .profile-card { margin-right: 18px; }
+      .stats { grid-template-columns: 1fr 1fr; margin-bottom: 64px; }
+      .stat:nth-child(3) { border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .grid-3, .products, .case-grid, .eng, .decisions { grid-template-columns: 1fr; }
+      .case-grid .case:last-child { grid-column: auto; }
+      .also, .stack-row { grid-template-columns: 1fr; gap: 12px; }
+      .also ul { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .case, .arch { padding: 24px; }
+      .panels { grid-template-columns: minmax(0, 1fr); }
+      .kpi { padding: 10px; }
+      .kpi small { font-size: .62rem; letter-spacing: .02em; }
+    }
+    @media (max-width: 460px) {
+      .wrap { padding: 0 20px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-left: 0; border-top: 1px solid var(--line); }
+      .stat:first-child { border-top: 0; }
+      .product dl { grid-template-columns: 1fr; gap: 2px 0; }
+      .product dd { margin-bottom: 10px; }
+      .kpi b { font-size: 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+    @media print {
+      .site-header { position: static; }
+      section { padding: 40px 0; }
+      .case, .card, .product, .stage { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <nav aria-label="Primary">
+        <a class="brand" href="#top">MWH <span>/</span> ANALYTICS</a>
+        <div class="links">
+          <a href="#approach">Approach</a>
+          <a href="#platform">Platform</a>
+          <a href="#work">Case studies</a>
+          <a href="#engineering">Engineering</a>
+          <a href="#stack">Stack</a>
+          <a class="nav-cta" href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap" id="top">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Analytics Engineering · Data Products · Applied AI</div>
+          <h1>Raw recordings in.<br><em>Clear reports out.</em></h1>
+          <p class="lede">I’m Min-Wen Hsiao, an analytics engineer. Over the past year I designed and built a self-serve analytics platform for hotel teams. It takes call recordings, voice-assistant logs and guest-web events, and returns dashboards, PDF reports and slide decks that managers use to run their properties.</p>
+          <div class="actions">
+            <a class="btn primary" href="#work">View the work</a>
+            <a class="btn secondary" href="https://www.linkedin.com/in/min-wen-hsiao-6b1565209/" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <aside class="profile-card" aria-label="Profile">
+          <div class="monogram" aria-hidden="true">MWH</div>
+          <strong>Min-Wen Hsiao</strong>
+          <div class="role-meta">Analytics Engineer</div>
+          <p>I build the pipelines, metric definitions and reporting products that let teams answer their own questions.</p>
+          <ul>
+            <li>Hospitality AI · B2B SaaS</li>
+            <li>Pipelines · Metrics · Reporting products</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="stats" aria-label="Platform at a glance">
+        <div class="stat"><b>4</b><span>Analysis products</span><small>Calls, voice assistant, translator, guest web</small></div>
+        <div class="stat"><b>6</b><span>Source systems</span><small>Audio, Sheets, MySQL, SQL Server, BigQuery, search exports</small></div>
+        <div class="stat"><b>49</b><span>Call sub-topics</span><small>Across 11 topics in one fixed taxonomy</small></div>
+        <div class="stat"><b>3</b><span>Interface languages</span><small>English, 繁體中文, 日本語</small></div>
+      </div>
+    </div>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="eyebrow">01 / Approach</div>
+        <h2>Reliable data. Clear definitions. Reports people use.</h2>
+        <p class="intro">My work sits between engineering and the business. I define the question with the people who own it, build the pipeline and the metric that answer it, and ship the result in the format the audience already reads.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="num">01 — ENGINEER</div>
+            <h3>Design for trust</h3>
+            <p>Every upload, batch job and retry is recorded on the server. A long run survives a closed laptop or a rate-limited model, and every number traces back to its rows.</p>
+          </article>
+          <article class="card">
+            <div class="num">02 — MODEL</div>
+            <h3>Define the metric once</h3>
+            <p>Taxonomies, KPI formulas and date filters live in code. The dashboard and its PDF, Excel and slide exports read the same definitions, so they agree.</p>
+          </article>
+          <article class="card">
+            <div class="num">03 — ENABLE</div>
+            <h3>Make it self-serve</h3>
+            <p>Step-by-step guides, a label glossary and one-click exports let account and operations teams run an analysis without filing a data request.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform">
+      <div class="wrap">
+        <div class="eyebrow">02 / Platform</div>
+        <h2>One platform, four analysis products.</h2>
+        <p class="intro">Each product starts from a different data source and answers a different business question. All four share one codebase, one database and one export layer.</p>
+
+        <div class="products">
+          <article class="product">
+            <div class="product-head"><h3>Call analysis</h3><span class="product-code">ACA</span></div>
+            <p>What do callers ask for, and how much of it could AI handle?</p>
+            <dl>
+              <dt>Source</dt><dd>Call recordings, uploaded in bulk as audio files</dd>
+              <dt>Analyzes</dt><dd>Automation rate, intent and topic, caller types, post-call actions, calls by hour and weekday, cross analysis, time trends, call duration</dd>
+              <dt>Output</dt><dd>Dashboard, PDF report, Excel raw data, shared view</dd>
+            </dl>
+          </article>
+          <article class="product">
+            <div class="product-head"><h3>Guest web</h3><span class="product-code">GW</span></div>
+            <p>How do guests use the in-room web experience each month?</p>
+            <dl>
+              <dt>Source</dt><dd>Guest-web usage and QR scans, synced to Google Sheets by a desktop pipeline</dd>
+              <dt>Analyzes</dt><dd>QR scan sources and locations, languages, 24-hour distribution, service-request categories, top amenities, in-room dining conversion funnel, chatbot intents</dd>
+              <dt>Output</dt><dd>Dashboard, monthly PDF, view-only shared dashboard</dd>
+            </dl>
+          </article>
+          <article class="product">
+            <div class="product-head"><h3>Voice assistant</h3><span class="product-code">AVA</span></div>
+            <p>Is the in-room assistant being used, and for what?</p>
+            <dl>
+              <dt>Source</dt><dd>Usage history in Google Sheets, plus a live MySQL dashboard</dd>
+              <dt>Analyzes</dt><dd>Usage trend, per-stay average usage by year, device language share, operation efficiency, guest experience, marketing and revenue, IoT usage</dd>
+              <dt>Output</dt><dd>Dashboard, AI-written analysis, PPTX deck, shared dashboard</dd>
+            </dl>
+          </article>
+          <article class="product">
+            <div class="product-head"><h3>Translator device</h3><span class="product-code">AVT</span></div>
+            <p>Which conversations need translation, and in which languages?</p>
+            <dl>
+              <dt>Source</dt><dd>Transcript exports from the search cluster, as CSV</dd>
+              <dt>Analyzes</dt><dd>Total usage, language distribution, usage by hour, category distribution and breakdown, AI summary</dd>
+              <dt>Output</dt><dd>Dashboard, shared dashboard</dd>
+            </dl>
+          </article>
+        </div>
+
+        <div class="arch" role="group" aria-label="Platform architecture, from sources to delivery">
+          <div class="arch-head">
+            <h3>How the data moves</h3>
+            <p>Five stages, one repository</p>
+          </div>
+          <div class="flow">
+            <div class="stage">
+              <h4>Sources</h4>
+              <ul><li>Call audio</li><li>Google Sheets</li><li>MySQL · SQL Server</li><li>BigQuery</li><li>CSV exports</li></ul>
+            </div>
+            <div class="stage">
+              <h4>Ingest</h4>
+              <ul><li>Presigned direct upload</li><li>Reusable sheet presets</li><li>Desktop pipelines</li><li>Scheduled extracts</li></ul>
+            </div>
+            <div class="stage">
+              <h4>Process</h4>
+              <ul><li>Speech-to-text</li><li>LLM classification</li><li>Metric tables</li><li>Question clustering</li></ul>
+            </div>
+            <div class="stage">
+              <h4>Store</h4>
+              <ul><li>PostgreSQL</li><li>S3-compatible storage</li><li>Durable job state</li><li>Label edit history</li></ul>
+            </div>
+            <div class="stage">
+              <h4>Deliver</h4>
+              <ul><li>Dashboards</li><li>PDF · PPTX · Excel</li><li>View-only share links</li><li>Daily email</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="eyebrow">03 / Case studies</div>
+        <h2>Selected work from the platform.</h2>
+        <p class="intro">Four problems, the product that solved each one, and the engineering choice that made it hold up in daily use.</p>
+
+        <article class="case featured">
+          <div class="case-top">
+            <div>
+              <div class="eyebrow">Case study 01 · End-to-end automation</div>
+              <h3>ACA: from raw audio to an executive report</h3>
+              <p>Hotel teams had thousands of recorded calls and one way to learn what guests wanted: listen to them. I built the pipeline that replaces the listening, the spreadsheet and the report assembly.</p>
+              <ol class="steps">
+                <li><b>Upload.</b> The browser sends audio straight to object storage through presigned URLs. The server records what arrived instead of proxying the files.</li>
+                <li><b>Queue.</b> Each file becomes a row with its own stage, status and retry count, so progress is per file and visible.</li>
+                <li><b>Transcribe.</b> A worker normalizes formats with ffmpeg and runs speech-to-text with bounded concurrency.</li>
+                <li><b>Classify.</b> An LLM returns structured output per call: caller type, one or more intents, topic and sub-topic, sentiment, post-call action, confidence, and a summary in three languages.</li>
+                <li><b>Report.</b> PostgreSQL feeds the dashboard. The same views export to PDF and Excel, or open as a view-only link.</li>
+              </ol>
+            </div>
+            <div>
+              <div class="mock" role="img" aria-label="Illustration of the call analysis dashboard with sample data: KPI cards, intent share, top topics and calls by hour of day">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Call analysis · Group overview</span><span class="sample">Sample data</span></div>
+                <div class="mock-body">
+                  <div class="kpis">
+                    <div class="kpi"><small>Calls analyzed</small><b>1,240</b></div>
+                    <div class="kpi"><small>Automation rate</small><b>61%</b></div>
+                    <div class="kpi"><small>Peak window</small><b>09–11</b></div>
+                  </div>
+                  <div class="panels">
+                    <div class="panel">
+                      <small>Intent</small>
+                      <div class="donut-wrap">
+                        <svg class="donut" viewBox="0 0 42 42" aria-hidden="true">
+                          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#0a7f77" stroke-width="7" stroke-dasharray="58 42" stroke-dashoffset="25"></circle>
+                          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#102c4c" stroke-width="7" stroke-dasharray="31 69" stroke-dashoffset="67"></circle>
+                          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#ffca6b" stroke-width="7" stroke-dasharray="6 94" stroke-dashoffset="36"></circle>
+                          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#c5d0dc" stroke-width="7" stroke-dasharray="5 95" stroke-dashoffset="30"></circle>
+                        </svg>
+                        <ul class="legend">
+                          <li><i style="background:#0a7f77"></i>Request</li>
+                          <li><i style="background:#102c4c"></i>Inquiry</li>
+                          <li><i style="background:#ffca6b"></i>Complaint</li>
+                          <li><i style="background:#c5d0dc"></i>Other</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="panel">
+                      <small>Top topics</small>
+                      <div class="hbars">
+                        <div class="hbar"><span>Room reservation</span><span><i style="width:100%"></i></span><span>34%</span></div>
+                        <div class="hbar"><span>Food &amp; beverage</span><span><i style="width:65%"></i></span><span>22%</span></div>
+                        <div class="hbar"><span>Guest service</span><span><i style="width:53%"></i></span><span>18%</span></div>
+                        <div class="hbar"><span>Facility</span><span><i style="width:32%"></i></span><span>11%</span></div>
+                        <div class="hbar"><span>Transport</span><span><i style="width:24%"></i></span><span>8%</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <small>Calls by hour of day</small>
+                    <div class="hours">
+                      <i style="height:5%"></i><i style="height:3%"></i><i style="height:2%"></i><i style="height:2%"></i><i style="height:4%"></i><i style="height:8%"></i><i style="height:17%"></i><i style="height:36%"></i><i style="height:62%"></i><i class="peak" style="height:88%"></i><i class="peak" style="height:100%"></i><i style="height:84%"></i><i style="height:68%"></i><i style="height:60%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:66%"></i><i style="height:54%"></i><i style="height:46%"></i><i style="height:40%"></i><i style="height:30%"></i><i style="height:22%"></i><i style="height:13%"></i><i style="height:7%"></i>
+                    </div>
+                    <div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+                  </div>
+                </div>
+              </div>
+              <p class="mock-note">Illustration of the dashboard layout. The figures are sample data, not client results.</p>
+            </div>
+          </div>
+
+          <div class="decisions">
+            <div class="decision"><b>It survives interruption</b><span>State lives in the database, not in a browser tab. Items a worker stops reporting on are reclaimed after a five-minute visibility timeout and retried up to five times, with backoff and jitter.</span></div>
+            <div class="decision"><b>It adapts to the model provider</b><span>Analysis concurrency drops when the provider rate-limits and climbs back after a run of successes. An exhausted budget pauses the queue instead of failing the batch.</span></div>
+            <div class="decision"><b>Analysts stay in control</b><span>Labels can be corrected in the interface with a full edit history, and a label guide documents every category the model may assign.</span></div>
+            <div class="decision"><b>It answers the staffing question</b><span>Automation rate, post-call actions and the hour and weekday patterns show which calls AI can take and when the front desk needs people.</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">Audio → report automation</span><span class="tag">Durable batch jobs</span><span class="tag">Speech-to-text</span><span class="tag">LLM structured output</span><span class="tag">PostgreSQL</span><span class="tag">S3 presigned upload</span><span class="tag">React + TypeScript</span><span class="tag">Recharts</span>
+          </div>
+        </article>
+
+        <div class="case-grid">
+          <article class="case">
+            <div class="eyebrow">Case study 02 · Recurring reporting</div>
+            <h3>Guest web: the monthly report without the month-end scramble</h3>
+            <p>A desktop pipeline pulls guest-web and QR-scan data into Google Sheets, and the platform turns it into a dashboard and a monthly PDF for each hotel.</p>
+            <p>The PDF is produced on the server by driving the dashboard itself in headless Chromium, so the report cannot drift from what the team sees on screen. The analysis includes an in-room dining conversion funnel and a chatbot review that lists top questions and the ones left unanswered.</p>
+            <div class="tags"><span class="tag">Google Sheets API</span><span class="tag">Playwright</span><span class="tag">Funnel analysis</span><span class="tag">Monthly PDF</span><span class="tag">Share links</span></div>
+          </article>
+          <article class="case">
+            <div class="eyebrow">Case study 03 · Metric design</div>
+            <h3>Voice assistant: from spreadsheet to slide deck</h3>
+            <p>Usage history arrives as Google Sheets. Reusable presets bind each sheet to a role, so every chart reads the right columns for every hotel.</p>
+            <p>I defined per-stay average usage as usage events divided by activated rooms for the same year, and one URL-synced date filter scopes every KPI, chart and table. The result exports as a PPTX deck for management reviews, alongside an AI-written analysis.</p>
+            <div class="tags"><span class="tag">KPI definition</span><span class="tag">Google Sheets</span><span class="tag">MySQL</span><span class="tag">PPTX export</span><span class="tag">LLM commentary</span></div>
+          </article>
+          <article class="case">
+            <div class="eyebrow">Case study 04 · Multilingual text</div>
+            <h3>Translator and chat exports: reading conversations at scale</h3>
+            <p>Translator transcripts arrive in many languages. An LLM assigns each one to one or more of 13 fixed categories, puts the guest’s core need first, and translates it into Traditional Chinese for reviewers.</p>
+            <p>Chatbot conversation exports are labelled by topic, and every turn where the AI admitted it had no answer is flagged. That list becomes the hotel’s content backlog.</p>
+            <div class="tags"><span class="tag">Text classification</span><span class="tag">Translation</span><span class="tag">Content-gap detection</span><span class="tag">CSV ingestion</span></div>
+          </article>
+        </div>
+
+        <div class="also">
+          <h4>Also shipped</h4>
+          <ul>
+            <li><b>Daily data mailer.</b> A Python service that extracts yesterday’s data from MySQL and BigQuery, builds workbooks per hotel and emails them. A state file prevents double sends.</li>
+            <li><b>Ask-the-data assistant.</b> An in-app chat that answers follow-up questions about a project’s calls, and reads raw transcripts only when the question needs them.</li>
+            <li><b>Transcript quality grading.</b> Every transcript gets a speech-recognition grade and a note, so weak audio is visible before it skews the analysis.</li>
+            <li><b>Enablement kit.</b> Self-serve guides in English and Chinese, a one-page overview of the four tools, and an in-app feedback inbox.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="engineering">
+      <div class="wrap">
+        <div class="eyebrow">04 / Engineering</div>
+        <h2>Built so the numbers hold up.</h2>
+        <p class="intro">A dashboard is only useful if people believe it. These are the decisions that keep the platform correct when the batch is large, the model is slow, or the audience changes.</p>
+        <div class="eng">
+          <article class="card">
+            <h3>Durable batch processing</h3>
+            <p>Jobs and items are rows in PostgreSQL, processed in two stages: transcription, then analysis. Stale claims are reclaimed after a visibility timeout, and failures retry on a 15 to 180 second backoff with jitter.</p>
+          </article>
+          <article class="card">
+            <h3>Backpressure-aware model calls</h3>
+            <p>Transcription and analysis run on separate concurrency budgets. The analysis pool shrinks on a rate-limit response and grows back one slot at a time after consecutive successes.</p>
+          </article>
+          <article class="card">
+            <h3>Schema-first API</h3>
+            <p>An OpenAPI 3.1 spec generates the React Query hooks and the Zod validators. Client and server cannot disagree about the shape of a response.</p>
+          </article>
+          <article class="card">
+            <h3>Validated LLM output</h3>
+            <p>Every model response is parsed against a schema and a fixed taxonomy. Truncated JSON is repaired, legacy labels are normalized, and anything unreadable is dropped and logged.</p>
+          </article>
+          <article class="card">
+            <h3>One-command deployment</h3>
+            <p><code>docker compose up</code> starts the API, PostgreSQL and S3-compatible storage. Preflight checks, volume backup and restore scripts, and an optional tunnel for external share links come with it.</p>
+          </article>
+          <article class="card">
+            <h3>Trilingual by default</h3>
+            <p>The interface, the label guide and the exported reports are available in English, Traditional Chinese and Japanese. A PDF renders in the language of the person who will read it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap">
+        <div class="eyebrow">05 / Capabilities</div>
+        <h2>From raw events to a shared view of performance.</h2>
+        <div class="skills">
+          <div class="skill"><b>Data engineering</b><span>Ingestion, batch pipelines, data modeling, reliability</span></div>
+          <div class="skill"><b>Analytics &amp; BI</b><span>KPI definition, dashboards, funnels, trend and cross analysis</span></div>
+          <div class="skill"><b>Applied AI</b><span>Speech-to-text, LLM classification, structured output, evaluation of labels</span></div>
+          <div class="skill"><b>Data product</b><span>Requirements, self-serve design, documentation, adoption</span></div>
+        </div>
+        <div class="stack">
+          <div class="stack-row"><h4>Data</h4><div><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">BigQuery</span><span class="tag">Google Sheets API</span><span class="tag">S3 · MinIO</span><span class="tag">Drizzle ORM</span></div></div>
+          <div class="stack-row"><h4>Backend</h4><div><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Zod</span><span class="tag">OpenAPI · Orval</span><span class="tag">Python · pandas</span></div></div>
+          <div class="stack-row"><h4>Frontend</h4><div><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag">Recharts</span><span class="tag">TanStack Query</span></div></div>
+          <div class="stack-row"><h4>AI</h4><div><span class="tag">Speech-to-text</span><span class="tag">LLM structured output</span><span class="tag">LiteLLM gateway</span><span class="tag">ffmpeg</span></div></div>
+          <div class="stack-row"><h4>Delivery</h4><div><span class="tag">Playwright</span><span class="tag">pptxgenjs</span><span class="tag">SheetJS</span><span class="tag">jsPDF</span><span class="tag">Docker Compose</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="eyebrow">06 / Contact</div>
+        <h2>Let’s make data more useful.</h2>
+        <p>I’m open to conversations about analytics engineering, data products, and reporting that still depends on manual work.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/min-wen-hsiao-6b1565209/" rel="noopener">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Min-Wen Hsiao · Analytics Engineering</span>
+      <p>Charts on this page use sample data. Client data, client names and internal systems are not shown.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var header = document.getElementById("site-header");
+      function onScroll() { header.classList.toggle("is-solid", window.scrollY > 8); }
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>
