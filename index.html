@@ -302,7 +302,7 @@
 
       <div class="stats" aria-label="Platform at a glance">
         <div class="stat"><b>4</b><span>Analysis products</span><small>Calls, voice assistant, translator, guest web</small></div>
-        <div class="stat"><b>6</b><span>Source systems</span><small>Audio, Sheets, MySQL, SQL Server, BigQuery, search exports</small></div>
+        <div class="stat"><b>6</b><span>Source systems</span><small>Audio, Sheets, MySQL, SQL Server, BigQuery, OpenSearch</small></div>
         <div class="stat"><b>49</b><span>Call sub-topics</span><small>Across 11 topics in one fixed taxonomy</small></div>
         <div class="stat"><b>3</b><span>Interface languages</span><small>English, 繁體中文, 日本語</small></div>
       </div>
@@ -362,7 +362,7 @@
             <h3>Voice assistant</h3>
             <p>Is the in-room assistant being used, and for what?</p>
             <dl>
-              <dt>Source</dt><dd>Usage history in Google Sheets, plus a live MySQL dashboard</dd>
+              <dt>Source</dt><dd>OpenSearch usage events, flattened from nested JSON into MySQL so the dashboard can query them directly. Historical extracts also land in Google Sheets.</dd>
               <dt>Analyzes</dt><dd>Usage trend, per-stay average usage by year, device language share, operation efficiency, guest experience, marketing and revenue, IoT usage</dd>
               <dt>Output</dt><dd>Dashboard, AI-written analysis, PPTX deck, shared dashboard</dd>
             </dl>
@@ -386,7 +386,7 @@
           <div class="flow">
             <div class="stage">
               <h4>Sources</h4>
-              <ul><li>Call audio</li><li>Google Sheets</li><li>MySQL · SQL Server</li><li>BigQuery</li><li>CSV exports</li></ul>
+              <ul><li>Call audio</li><li>Google Sheets</li><li>MySQL · SQL Server</li><li>BigQuery</li><li>OpenSearch</li></ul>
             </div>
             <div class="stage">
               <h4>Ingest</h4>
@@ -394,7 +394,7 @@
             </div>
             <div class="stage">
               <h4>Process</h4>
-              <ul><li>Speech-to-text</li><li>LLM classification</li><li>Metric tables</li><li>Question clustering</li></ul>
+              <ul><li>Speech-to-text</li><li>LLM classification</li><li>Flatten nested JSON</li><li>Metric tables</li></ul>
             </div>
             <div class="stage">
               <h4>Store</h4>
@@ -500,11 +500,11 @@
             <div class="tags"><span class="tag">Google Sheets API</span><span class="tag">Playwright</span><span class="tag">Funnel analysis</span><span class="tag">Monthly PDF</span><span class="tag">Share links</span></div>
           </article>
           <article class="case">
-            <div class="eyebrow">Case study 03 · Metric design</div>
-            <h3>Voice assistant: from spreadsheet to slide deck</h3>
-            <p>Usage history arrives as Google Sheets. Reusable presets bind each sheet to a role, so every chart reads the right columns for every hotel.</p>
-            <p>I defined per-stay average usage as usage events divided by activated rooms for the same year, and one URL-synced date filter scopes every KPI, chart and table. The result exports as a PPTX deck for management reviews, alongside an AI-written analysis.</p>
-            <div class="tags"><span class="tag">KPI definition</span><span class="tag">Google Sheets</span><span class="tag">MySQL</span><span class="tag">PPTX export</span><span class="tag">LLM commentary</span></div>
+            <div class="eyebrow">Case study 03 · Semi-structured data</div>
+            <h3>Voice assistant: from nested events to a queryable dashboard</h3>
+            <p>Usage events land in OpenSearch, and fields such as the intent payload are JSON rather than columns. I sync that stream into MySQL and flatten it into a typed schema, so the dashboard filters by hotel, date, event type and category with ordinary queries.</p>
+            <p>On top of that schema I defined per-stay average usage as usage events divided by activated rooms for the same year. One date filter scopes every KPI, chart and table, and the same view exports as a PPTX deck for management reviews.</p>
+            <div class="tags"><span class="tag">OpenSearch</span><span class="tag">JSON flattening</span><span class="tag">MySQL</span><span class="tag">KPI definition</span><span class="tag">PPTX export</span></div>
           </article>
           <article class="case">
             <div class="eyebrow">Case study 04 · Multilingual text</div>
