@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Min-Wen Hsiao | Analytics Engineer</title>
-  <meta name="description" content="Min-Wen Hsiao, analytics engineer. A self-serve analytics platform that turns hotel call recordings, voice-assistant logs and guest-web events into dashboards, PDF reports and slide decks." />
+  <meta name="description" content="Min-Wen Hsiao, full-stack analytics engineer. Dashboards hotel leaders use to see where automation pays off, where staff are still required, and which guest demand to fix." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Min-Wen Hsiao | Analytics Engineer" />
-  <meta property="og:description" content="Raw recordings in, clear reports out: a self-serve analytics platform for hotel teams." />
+  <meta property="og:description" content="Where automation pays off, and where people are still required." />
   <meta name="theme-color" content="#102c4c" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102c4c'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='700' fill='%23ffca6b' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E" />
   <style>
@@ -271,7 +271,7 @@
       <nav aria-label="Primary">
         <a class="brand" href="#top">MWH <span>/</span> ANALYTICS</a>
         <div class="links">
-          <a href="#approach">Approach</a>
+          <a href="#approach">Decisions</a>
           <a href="#platform">Platform</a>
           <a href="#work">Case studies</a>
           <a href="#engineering">Engineering</a>
@@ -286,9 +286,9 @@
     <div class="wrap" id="top">
       <div class="hero">
         <div>
-          <div class="eyebrow">Analytics Engineering · Data Products · Applied AI</div>
-          <h1>Raw recordings in.<br><em>Clear reports out.</em></h1>
-          <p class="lede">I’m Min-Wen Hsiao, an analytics engineer. Over the past year I designed and built a self-serve analytics platform for hotel teams. It takes call recordings, voice-assistant logs and guest-web events, and returns dashboards, PDF reports and slide decks that managers use to run their properties.</p>
+          <div class="eyebrow">Full-stack analytics engineering · Hospitality</div>
+          <h1>Where automation pays off.<br><em>Where people are still required.</em></h1>
+          <p class="lede">I’m Min-Wen Hsiao. I decide which hotel question deserves a product, then ship the metric and the report senior leaders use to act: where automation already covers the work, where staff are still required, and which guest demand to staff or fix.</p>
           <div class="actions">
             <a class="btn primary" href="#work">View the work</a>
             <a class="btn secondary" href="https://www.linkedin.com/in/min-wen-hsiao-6b1565209/" rel="noopener">LinkedIn</a>
@@ -297,11 +297,11 @@
         <aside class="profile-card" aria-label="Profile">
           <div class="monogram" aria-hidden="true">MWH</div>
           <strong>Min-Wen Hsiao</strong>
-          <div class="role-meta">Analytics Engineer</div>
-          <p>I build the pipelines, metric definitions and reporting products that let teams answer their own questions.</p>
+          <div class="role-meta">Full-stack analytics engineer</div>
+          <p>I own the question, the metric, and the model. Leaders get one number they can take into a meeting.</p>
           <ul>
-            <li>Hospitality AI · B2B SaaS</li>
-            <li>Pipelines · Metrics · Reporting products</li>
+            <li>ROI-oriented dashboards</li>
+            <li>Executive PDF and slide export</li>
           </ul>
         </aside>
       </div>
@@ -316,25 +316,14 @@
 
     <section id="approach">
       <div class="wrap">
-        <div class="eyebrow">01 / Approach</div>
-        <h2>Reliable data. Clear definitions. Reports people use.</h2>
-        <p class="intro">My work sits between engineering and the business. I define the question with the people who own it, build the pipeline and the metric that answer it, and ship the result in the format the audience already reads.</p>
-        <div class="grid-3">
-          <article class="card">
-            <div class="num">01 — ENGINEER</div>
-            <h3>Design for trust</h3>
-            <p>Every upload, batch job and retry is recorded on the server. A long run survives a closed laptop or a rate-limited model, and every number traces back to its rows.</p>
-          </article>
-          <article class="card">
-            <div class="num">02 — MODEL</div>
-            <h3>Define the metric once</h3>
-            <p>Taxonomies, KPI formulas and date filters live in code. The dashboard and its PDF, Excel and slide exports read the same definitions, so they agree.</p>
-          </article>
-          <article class="card">
-            <div class="num">03 — ENABLE</div>
-            <h3>Make it self-serve</h3>
-            <p>Step-by-step guides, a label glossary and one-click exports let account and operations teams run an analysis without filing a data request.</p>
-          </article>
+        <div class="eyebrow">01 / What I decide</div>
+        <h2>The product starts with the decision a leader has to make.</h2>
+        <p class="intro">I choose which operational problem gets a product, which field is allowed to become a number, which model is worth paying for, and which page a manager can act on.</p>
+        <div class="decisions">
+          <article class="decision"><b>Which question gets a product</b><span>A product exists only when a leader can act on the answer. Calls, guest web, the voice assistant, and the translator each get one question, and they share one reporting layer.</span></article>
+          <article class="decision"><b>Which field becomes a column</b><span>Voice-assistant events arrive in OpenSearch with the intent payload as JSON. I promote hotel, date, event type, and category into MySQL columns, so a leader filters the dashboard with an ordinary query.</span></article>
+          <article class="decision"><b>Which model is worth paying for</b><span>Audio goes to a speech model. Every-call classification uses the smaller model, because the answer is a fixed schema and the volume is high. Writing a leader will read stays on the stronger model.</span></article>
+          <article class="decision"><b>Which report they can act on</b><span>One metric definition feeds the dashboard, the PDF, and the slides. The page a leader opens shows automation coverage, the hours that still need staff, and the guest demand to fix.</span></article>
         </div>
       </div>
     </section>
@@ -342,44 +331,44 @@
     <section id="platform">
       <div class="wrap">
         <div class="eyebrow">02 / Platform</div>
-        <h2>One platform, four analysis products.</h2>
-        <p class="intro">Each product starts from a different data source and answers a different business question. All four share one codebase, one database and one export layer.</p>
+        <h2>Four questions. One reporting layer.</h2>
+        <p class="intro">Each product answers one leadership question. All four share the warehouse, the metric definitions, and the export.</p>
 
         <div class="products">
           <article class="product">
             <h3>Call analysis</h3>
-            <p>What do callers ask for, and how much of it could AI handle?</p>
+            <p>Where does automation already cover the call, and when does the desk still need people?</p>
             <dl>
-              <dt>Source</dt><dd>Call recordings, uploaded in bulk as audio files</dd>
-              <dt>Analyzes</dt><dd>Automation rate, intent and topic, caller types, post-call actions, calls by hour and weekday, cross analysis, time trends, call duration</dd>
-              <dt>Output</dt><dd>Dashboard, PDF report, Excel raw data, shared view</dd>
+              <dt>Source</dt><dd>Call recordings, uploaded in bulk</dd>
+              <dt>Decision</dt><dd>Automation coverage, intent, and demand by hour and weekday</dd>
+              <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
             </dl>
           </article>
           <article class="product">
             <h3>Guest web</h3>
-            <p>How do guests use the in-room web experience each month?</p>
+            <p>Which in-room digital demand should the hotel staff or fix this month?</p>
             <dl>
-              <dt>Source</dt><dd>Guest-web usage and QR scans, synced to Google Sheets by a desktop pipeline</dd>
-              <dt>Analyzes</dt><dd>QR scan sources and locations, languages, 24-hour distribution, service-request categories, top amenities, in-room dining conversion funnel, chatbot intents</dd>
-              <dt>Output</dt><dd>Dashboard, monthly PDF, view-only shared dashboard</dd>
+              <dt>Source</dt><dd>Usage and QR scans, synced through Google Sheets</dd>
+              <dt>Decision</dt><dd>Scan-to-order funnel, and chatbot questions left unanswered</dd>
+              <dt>Output</dt><dd>Dashboard, monthly PDF, shared view</dd>
             </dl>
           </article>
           <article class="product">
             <h3>Voice assistant</h3>
-            <p>Is the in-room assistant being used, and for what?</p>
+            <p>Does usage per stay justify the rollout?</p>
             <dl>
-              <dt>Source</dt><dd>OpenSearch usage events, flattened from nested JSON into MySQL so the dashboard can query them directly. Historical extracts also land in Google Sheets.</dd>
-              <dt>Analyzes</dt><dd>Usage trend, per-stay average usage by year, device language share, operation efficiency, guest experience, marketing and revenue, IoT usage</dd>
-              <dt>Output</dt><dd>Dashboard, AI-written analysis, PPTX deck, shared dashboard</dd>
+              <dt>Source</dt><dd>OpenSearch events, flattened into MySQL</dd>
+              <dt>Decision</dt><dd>Per-stay usage, language mix, and which intents drive the volume</dd>
+              <dt>Output</dt><dd>Dashboard, PPTX for the review</dd>
             </dl>
           </article>
           <article class="product">
             <h3>Translator device</h3>
-            <p>Which conversations need translation, and in which languages?</p>
+            <p>Which conversations still need a person, and in which language?</p>
             <dl>
-              <dt>Source</dt><dd>Transcript exports from the search cluster, as CSV</dd>
-              <dt>Analyzes</dt><dd>Total usage, language distribution, usage by hour, category distribution and breakdown, AI summary</dd>
-              <dt>Output</dt><dd>Dashboard, shared dashboard</dd>
+              <dt>Source</dt><dd>Transcript exports, as CSV</dd>
+              <dt>Decision</dt><dd>Category mix and the hours demand peaks</dd>
+              <dt>Output</dt><dd>Dashboard, shared view</dd>
             </dl>
           </article>
         </div>
@@ -387,7 +376,7 @@
         <div class="arch" role="group" aria-label="Platform architecture, from sources to delivery">
           <div class="arch-head">
             <h3>How the data moves</h3>
-            <p>Five stages, one repository</p>
+            <p>One repository, from source to the meeting</p>
           </div>
           <div class="flow">
             <div class="stage">
@@ -418,22 +407,16 @@
     <section id="work">
       <div class="wrap">
         <div class="eyebrow">03 / Case studies</div>
-        <h2>Selected work from the platform.</h2>
-        <p class="intro">Four problems, the product that solved each one, and the engineering choice that made it hold up in daily use.</p>
+        <h2>The decision, then the build.</h2>
+        <p class="intro">Each product exists so a leader can act. The build is what makes that number hold up.</p>
 
         <article class="case featured">
           <div class="case-top">
             <div>
-              <div class="eyebrow">Case study 01 · End-to-end automation</div>
-              <h3>From raw audio to an executive report</h3>
-              <p>Hotel teams had thousands of recorded calls and one way to learn what guests wanted: listen to them. I built the pipeline that replaces the listening, the spreadsheet and the report assembly.</p>
-              <ol class="steps">
-                <li><b>Upload.</b> The browser sends audio straight to object storage through presigned URLs. The server records what arrived instead of proxying the files.</li>
-                <li><b>Queue.</b> Each file becomes a row with its own stage, status and retry count, so progress is per file and visible.</li>
-                <li><b>Transcribe.</b> A worker normalizes formats with ffmpeg and sends the audio to <b>openai-realtime-stt</b>, with its own concurrency budget.</li>
-                <li><b>Classify.</b> <b>gpt-4.1-mini</b> returns structured output per call: caller type, one or more intents, topic and sub-topic, sentiment, post-call action, confidence, and a summary in three languages.</li>
-                <li><b>Report.</b> PostgreSQL feeds the dashboard. The same views export to PDF and Excel, or open as a view-only link.</li>
-              </ol>
+              <div class="eyebrow">Case study 01 · Call analysis</div>
+              <h3>Where automation covers the call, and where the desk still needs people</h3>
+              <p>Leaders were getting transcripts. The decision they needed was coverage and staffing: which calls automation already handles, which still need a person, and which hours to staff.</p>
+              <p>Audio uploads straight to object storage. A durable batch job transcribes with openai-realtime-stt and classifies every call with gpt-4.1-mini against one taxonomy: caller, intent, topic, sentiment, and post-call action. The dashboard, PDF, and Excel read that same definition. Job state sits in PostgreSQL, so a closed laptop does not lose the batch.</p>
             </div>
             <div>
               <div class="mock" role="img" aria-label="Illustration of the call analysis dashboard with sample data: KPI cards, intent share, top topics and calls by hour of day">
@@ -486,48 +469,42 @@
             </div>
           </div>
 
-          <div class="decisions">
-            <div class="decision"><b>It survives interruption</b><span>State lives in the database, not in a browser tab. Items a worker stops reporting on are reclaimed after a five-minute visibility timeout and retried up to five times, with backoff and jitter.</span></div>
-            <div class="decision"><b>It adapts to the model provider</b><span>Analysis concurrency drops when the provider rate-limits and climbs back after a run of successes. An exhausted budget pauses the queue instead of failing the batch.</span></div>
-            <div class="decision"><b>Analysts stay in control</b><span>Labels can be corrected in the interface with a full edit history, and a label guide documents every category the model may assign.</span></div>
-            <div class="decision"><b>It answers the staffing question</b><span>Automation rate, post-call actions and the hour and weekday patterns show which calls AI can take and when the front desk needs people.</span></div>
-          </div>
           <div class="tags">
-            <span class="tag">Audio → report automation</span><span class="tag">Durable batch jobs</span><span class="tag">Speech-to-text</span><span class="tag">LLM structured output</span><span class="tag">PostgreSQL</span><span class="tag">S3 presigned upload</span><span class="tag">React + TypeScript</span><span class="tag">Recharts</span>
+            <span class="tag">Durable batch jobs</span><span class="tag">openai-realtime-stt</span><span class="tag">gpt-4.1-mini</span><span class="tag">PostgreSQL</span><span class="tag">Shared metric definition</span>
           </div>
         </article>
 
         <div class="case-grid">
           <article class="case">
-            <div class="eyebrow">Case study 02 · Recurring reporting</div>
-            <h3>Guest web: the monthly report without the month-end scramble</h3>
-            <p>A desktop pipeline pulls guest-web and QR-scan data into Google Sheets, and the platform turns it into a dashboard and a monthly PDF for each hotel.</p>
-            <p>The PDF is produced on the server by driving the dashboard itself in headless Chromium, so the report cannot drift from what the team sees on screen. The analysis includes an in-room dining conversion funnel and a chatbot review that lists top questions and the ones left unanswered.</p>
-            <div class="tags"><span class="tag">Google Sheets API</span><span class="tag">Playwright</span><span class="tag">Funnel analysis</span><span class="tag">Monthly PDF</span><span class="tag">Share links</span></div>
+            <div class="eyebrow">Case study 02 · Guest web</div>
+            <h3>What to staff or fix in the guest’s digital journey</h3>
+            <p>The leadership question is monthly: which QR and in-room paths convert, and which chatbot questions still have no answer.</p>
+            <p>A desktop pipeline lands the usage in Google Sheets. The monthly PDF is the dashboard itself, rendered in headless Chromium, so the number in the meeting matches the screen.</p>
+            <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Playwright</span><span class="tag">Monthly PDF</span></div>
           </article>
           <article class="case">
-            <div class="eyebrow">Case study 03 · Semi-structured data</div>
-            <h3>Voice assistant: from nested events to a queryable dashboard</h3>
-            <p>Usage events land in OpenSearch, and fields such as the intent payload are JSON rather than columns. I sync that stream into MySQL and flatten it into a typed schema, so the dashboard filters by hotel, date, event type and category with ordinary queries.</p>
-            <p>On top of that schema I defined per-stay average usage as usage events divided by activated rooms for the same year. One date filter scopes every KPI, chart and table, and the same view exports as a PPTX deck for management reviews.</p>
-            <div class="tags"><span class="tag">OpenSearch</span><span class="tag">JSON flattening</span><span class="tag">MySQL</span><span class="tag">KPI definition</span><span class="tag">PPTX export</span></div>
+            <div class="eyebrow">Case study 03 · Voice assistant</div>
+            <h3>Whether usage per stay justifies the rollout</h3>
+            <p>Per-stay usage is usage events divided by activated rooms in the same year. Only years present in both counts are shown.</p>
+            <p>The intent payload arrives as JSON in OpenSearch. I flatten hotel, date, event type, and category into MySQL, and the same filtered view exports to the review deck.</p>
+            <div class="tags"><span class="tag">OpenSearch</span><span class="tag">MySQL</span><span class="tag">KPI definition</span><span class="tag">PPTX</span></div>
           </article>
           <article class="case">
-            <div class="eyebrow">Case study 04 · Multilingual text</div>
-            <h3>Translator and chat exports: reading conversations at scale</h3>
-            <p>Translator transcripts arrive in many languages. <b>grok-4.6</b> assigns each one to one or more of 13 fixed categories, puts the guest’s core need first, and translates it for reviewers.</p>
-            <p>Chatbot conversation exports are labelled by topic, and every turn where the AI admitted it had no answer is flagged. That list becomes the hotel’s content backlog.</p>
-            <div class="tags"><span class="tag">Text classification</span><span class="tag">Translation</span><span class="tag">Content-gap detection</span><span class="tag">CSV ingestion</span></div>
+            <div class="eyebrow">Case study 04 · Translator and chat</div>
+            <h3>Which guest needs still have no answer</h3>
+            <p>Leaders need the gap, not the raw transcript. grok-4.6 files each translator conversation under one of 13 categories, with the guest’s core need first, and translates it for the reviewer.</p>
+            <p>On chatbot exports, every turn where the assistant admitted it had no answer is flagged. That list is the content to write next.</p>
+            <div class="tags"><span class="tag">grok-4.6</span><span class="tag">13 categories</span><span class="tag">Content backlog</span></div>
           </article>
         </div>
 
         <div class="also">
           <h4>Also shipped</h4>
           <ul>
-            <li><b>Daily data mailer.</b> A Python service that extracts yesterday’s data from MySQL and BigQuery, builds workbooks per hotel and emails them. A state file prevents double sends.</li>
-            <li><b>Ask-the-data assistant.</b> An in-app chat that answers follow-up questions about a project’s calls, and reads raw transcripts only when the question needs them.</li>
-            <li><b>Transcript quality grading.</b> Every transcript gets a speech-recognition grade and a note, so weak audio is visible before it skews the analysis.</li>
-            <li><b>Enablement kit.</b> Self-serve guides in English and Chinese, a one-page overview of the four tools, and an in-app feedback inbox.</li>
+            <li><b>Daily mailer.</b> Yesterday’s MySQL and BigQuery extracts, one workbook per hotel, sent once.</li>
+            <li><b>Follow-up chat.</b> Answers questions on the calls in view, and opens a transcript only when the question needs it.</li>
+            <li><b>Transcript grades.</b> Weak audio is marked before it is allowed to move a KPI.</li>
+            <li><b>Self-serve.</b> Guides and a label glossary, so an account team can run the review without a data request.</li>
           </ul>
         </div>
       </div>
@@ -536,32 +513,20 @@
     <section id="engineering">
       <div class="wrap">
         <div class="eyebrow">04 / Engineering</div>
-        <h2>Built so the numbers hold up.</h2>
-        <p class="intro">A dashboard is only useful if people believe it. These are the decisions that keep the platform correct when the batch is large, the model is slow, or the audience changes.</p>
+        <h2>So a leader can trust the number.</h2>
+        <p class="intro">The report is only useful if the batch finishes and the label is the one the taxonomy allows.</p>
         <div class="eng">
           <article class="card">
-            <h3>Durable batch processing</h3>
-            <p>Jobs and items are rows in PostgreSQL, processed in two stages: transcription, then analysis. Stale claims are reclaimed after a visibility timeout, and failures retry on a 15 to 180 second backoff with jitter.</p>
+            <h3>The batch finishes</h3>
+            <p>Transcription and analysis are separate queues in PostgreSQL. A stalled item is reclaimed after five minutes and retried with backoff. Rate limits shrink the pool; an exhausted budget pauses the queue.</p>
           </article>
           <article class="card">
-            <h3>Backpressure-aware model calls</h3>
-            <p>Transcription and analysis run on separate concurrency budgets. The analysis pool shrinks on a rate-limit response and grows back one slot at a time after consecutive successes.</p>
+            <h3>The label is valid</h3>
+            <p>Model output is parsed against a fixed taxonomy. Broken JSON is repaired, legacy labels are normalized, and anything unreadable is dropped. Reviewers can correct a label, and the edit is kept.</p>
           </article>
           <article class="card">
-            <h3>Schema-first API</h3>
-            <p>An OpenAPI 3.1 spec generates the React Query hooks and the Zod validators. Client and server cannot disagree about the shape of a response.</p>
-          </article>
-          <article class="card">
-            <h3>Validated LLM output</h3>
-            <p>Every model response is parsed against a schema and a fixed taxonomy. Truncated JSON is repaired, legacy labels are normalized, and anything unreadable is dropped and logged.</p>
-          </article>
-          <article class="card">
-            <h3>One-command deployment</h3>
-            <p><code>docker compose up</code> starts the API, PostgreSQL and S3-compatible storage. Preflight checks, volume backup and restore scripts, and an optional tunnel for external share links come with it.</p>
-          </article>
-          <article class="card">
-            <h3>Trilingual by default</h3>
-            <p>The interface, the label guide and the exported reports are available in English, Traditional Chinese and Japanese. A PDF renders in the language of the person who will read it.</p>
+            <h3>The report matches the screen</h3>
+            <p>English, Traditional Chinese, and Japanese. <code>docker compose up</code> runs the API, PostgreSQL, and object storage. A PDF is rendered from the same view the leader already sees.</p>
           </article>
         </div>
       </div>
@@ -569,31 +534,24 @@
 
     <section id="stack">
       <div class="wrap">
-        <div class="eyebrow">05 / Capabilities</div>
-        <h2>From raw events to a shared view of performance.</h2>
-        <div class="skills">
-          <div class="skill"><b>Data engineering</b><span>Ingestion, batch pipelines, data modeling, reliability</span></div>
-          <div class="skill"><b>Analytics &amp; BI</b><span>KPI definition, dashboards, funnels, trend and cross analysis</span></div>
-          <div class="skill"><b>Applied AI</b><span>Speech-to-text, LLM classification, structured output, evaluation of labels</span></div>
-          <div class="skill"><b>Data product</b><span>Requirements, self-serve design, documentation, adoption</span></div>
-        </div>
-        <h3 class="models-title">The model matches the task and the cost</h3>
-        <p class="intro">Every call goes through one LiteLLM gateway. High-volume jobs that must return a fixed schema use the smaller model. Jobs that write an analysis stay on the stronger one.</p>
+        <div class="eyebrow">05 / Models and stack</div>
+        <h2>Pay for the model the decision needs.</h2>
+        <p class="intro">One LiteLLM gateway. The smaller model does the high-volume, fixed-schema work. The stronger model writes what a leader will read.</p>
         <div class="models">
           <article class="model">
             <div class="kind">Speech-to-text</div>
             <h3>openai-realtime-stt</h3>
-            <p>Audio is not sent to a chat model. A speech model turns recordings into text, after ffmpeg normalizes the file, and transcription has its own concurrency cap.</p>
+            <p>ffmpeg normalizes the recording, then this model returns the text.</p>
           </article>
           <article class="model">
             <div class="kind">LLM · high volume, fixed schema</div>
             <h3>gpt-4.1-mini</h3>
-            <p>Call classification runs on every recording, so it uses the cheaper model and a schema the parser can reject. The same model clusters questions, labels exported chats, and shortens link titles.</p>
+            <p>Every call, every theme cluster, every exported chat. The schema can reject the answer.</p>
           </article>
           <article class="model">
             <div class="kind">LLM · writing and open questions</div>
             <h3>grok-4.6</h3>
-            <p>Reserved for work where wording matters: executive summaries, keyword mining, follow-up questions, transcript translation, and guest-message intent.</p>
+            <p>Executive summaries, keyword mining, follow-up questions, translation, and guest-message intent.</p>
           </article>
         </div>
         <div class="stack">
@@ -609,8 +567,8 @@
     <section class="contact" id="contact">
       <div class="wrap">
         <div class="eyebrow">06 / Contact</div>
-        <h2>Let’s make data more useful.</h2>
-        <p>I’m open to conversations about analytics engineering, data products, and reporting that still depends on manual work.</p>
+        <h2>A report a leader will use.</h2>
+        <p>Open to full-stack analytics roles where the dashboard has to change a staffing or investment decision.</p>
         <div class="actions">
           <a class="btn primary" href="https://www.linkedin.com/in/min-wen-hsiao-6b1565209/" rel="noopener">Connect on LinkedIn</a>
         </div>
