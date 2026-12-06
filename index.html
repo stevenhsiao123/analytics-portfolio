@@ -337,10 +337,10 @@
         <div class="products">
           <article class="product">
             <h3>Call analysis</h3>
-            <p>Where does automation already cover the call, and when does the desk still need people?</p>
+            <p>How much manual work can the AI voice agent cover?</p>
             <dl>
-              <dt>Source</dt><dd>Call recordings, uploaded in bulk</dd>
-              <dt>Decision</dt><dd>Automation coverage, intent, and demand by hour and weekday</dd>
+              <dt>Start</dt><dd>Raw call recordings, and nothing else</dd>
+              <dt>Decision</dt><dd>Coverage of manual work, and where a person or another system is still required</dd>
               <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
             </dl>
           </article>
@@ -413,10 +413,10 @@
         <article class="case featured">
           <div class="case-top">
             <div>
-              <div class="eyebrow">Case study 01 · Call analysis</div>
-              <h3>Where automation covers the call, and where the desk still needs people</h3>
-              <p>Leaders were getting transcripts. The decision they needed was coverage and staffing: which calls automation already handles, which still need a person, and which hours to staff.</p>
-              <p>Audio uploads straight to object storage. A durable batch job transcribes with openai-realtime-stt and classifies every call with gpt-4.1-mini against one taxonomy: caller, intent, topic, sentiment, and post-call action. The dashboard, PDF, and Excel read that same definition. Job state sits in PostgreSQL, so a closed laptop does not lose the batch.</p>
+              <div class="eyebrow">Case study 01 · End-to-end reporting</div>
+              <h3>From a raw recording to the coverage number leadership asks for</h3>
+              <p>The starting point was the audio file. The question was how much manual work the AI voice agent can cover. I designed the report around that question, and the taxonomy that makes the answer possible: every call is an intent, a topic, and a subtopic, so coverage is which of those calls the agent can finish.</p>
+              <p>The pipeline exists to repeat that report. Recordings are transcribed, classified against the taxonomy, and stored once. The dashboard, the PDF, and the spreadsheet all read that same structure. A leader sees the coverage, and where a person or another system is still required.</p>
             </div>
             <div>
               <div class="mock" role="img" aria-label="Illustration of the call analysis dashboard with sample data: KPI cards, intent share, top topics and calls by hour of day">
@@ -424,7 +424,7 @@
                 <div class="mock-body">
                   <div class="kpis">
                     <div class="kpi"><small>Calls analyzed</small><b>1,240</b></div>
-                    <div class="kpi"><small>Automation rate</small><b>61%</b></div>
+                    <div class="kpi"><small>Manual work covered</small><b>61%</b></div>
                     <div class="kpi"><small>Peak window</small><b>09–11</b></div>
                   </div>
                   <div class="panels">
@@ -470,7 +470,7 @@
           </div>
 
           <div class="tags">
-            <span class="tag">Durable batch jobs</span><span class="tag">openai-realtime-stt</span><span class="tag">gpt-4.1-mini</span><span class="tag">PostgreSQL</span><span class="tag">Shared metric definition</span>
+            <span class="tag">Report design</span><span class="tag">Taxonomy</span><span class="tag">Coverage metric</span><span class="tag">openai-realtime-stt</span><span class="tag">gpt-4.1-mini</span><span class="tag">PDF · Excel</span>
           </div>
         </article>
 
