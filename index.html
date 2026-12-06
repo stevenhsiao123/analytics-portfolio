@@ -577,23 +577,23 @@
           <div class="skill"><b>Applied AI</b><span>Speech-to-text, LLM classification, structured output, evaluation of labels</span></div>
           <div class="skill"><b>Data product</b><span>Requirements, self-serve design, documentation, adoption</span></div>
         </div>
-        <h3 class="models-title">Models on the request path</h3>
-        <p class="intro">Every model call goes through one LiteLLM gateway. The job picks the model: transcription, structured labeling, or a written analysis.</p>
+        <h3 class="models-title">The model matches the task and the cost</h3>
+        <p class="intro">Every call goes through one LiteLLM gateway. High-volume jobs that must return a fixed schema use the smaller model. Jobs that write an analysis stay on the stronger one.</p>
         <div class="models">
           <article class="model">
             <div class="kind">Speech-to-text</div>
             <h3>openai-realtime-stt</h3>
-            <p>Turns call recordings and spoken-test audio into text. ffmpeg normalizes the file first. Transcription has its own concurrency cap, separate from analysis.</p>
+            <p>Audio is not sent to a chat model. A speech model turns recordings into text, after ffmpeg normalizes the file, and transcription has its own concurrency cap.</p>
           </article>
           <article class="model">
-            <div class="kind">LLM · structured output</div>
+            <div class="kind">LLM · high volume, fixed schema</div>
             <h3>gpt-4.1-mini</h3>
-            <p>Classifies each call against a fixed taxonomy. The same model clusters voice-assistant questions into themes, labels chat-export conversations, and shortens outbound link titles.</p>
+            <p>Call classification runs on every recording, so it uses the cheaper model and a schema the parser can reject. The same model clusters questions, labels exported chats, and shortens link titles.</p>
           </article>
           <article class="model">
-            <div class="kind">LLM · narrative</div>
+            <div class="kind">LLM · writing and open questions</div>
             <h3>grok-4.6</h3>
-            <p>Writes the executive summary, mines keywords, answers follow-up questions in the dashboard, classifies and translates device transcripts, and labels guest-web messages.</p>
+            <p>Reserved for work where wording matters: executive summaries, keyword mining, follow-up questions, transcript translation, and guest-message intent.</p>
           </article>
         </div>
         <div class="stack">
