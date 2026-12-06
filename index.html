@@ -194,6 +194,12 @@
     .eng .card code { font: 600 .84em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #eef2f7; padding: 1px 5px; border-radius: 4px; color: var(--navy); }
 
     /* Capabilities */
+    .models-title { margin-top: 48px; }
+    .models { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+    .model { background: var(--card); border: 1px solid var(--line); padding: 22px; }
+    .model .kind { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .model h3 { margin: 10px 0 8px; font-size: 1.15rem; }
+    .model p { color: var(--muted); font-size: .95rem; }
     .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
     .skill { background: var(--card); padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--accent); }
     .skill b { display: block; margin-bottom: 6px; }
@@ -227,7 +233,7 @@
       .stats { grid-template-columns: 1fr 1fr; margin-bottom: 64px; }
       .stat:nth-child(3) { border-left: 0; }
       .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .grid-3, .products, .case-grid, .eng, .decisions { grid-template-columns: 1fr; }
+      .grid-3, .products, .case-grid, .eng, .decisions, .models { grid-template-columns: 1fr; }
       .case-grid .case:last-child { grid-column: auto; }
       .also, .stack-row { grid-template-columns: 1fr; gap: 12px; }
       .also ul { grid-template-columns: 1fr; }
@@ -424,8 +430,8 @@
               <ol class="steps">
                 <li><b>Upload.</b> The browser sends audio straight to object storage through presigned URLs. The server records what arrived instead of proxying the files.</li>
                 <li><b>Queue.</b> Each file becomes a row with its own stage, status and retry count, so progress is per file and visible.</li>
-                <li><b>Transcribe.</b> A worker normalizes formats with ffmpeg and runs speech-to-text with bounded concurrency.</li>
-                <li><b>Classify.</b> An LLM returns structured output per call: caller type, one or more intents, topic and sub-topic, sentiment, post-call action, confidence, and a summary in three languages.</li>
+                <li><b>Transcribe.</b> A worker normalizes formats with ffmpeg and sends the audio to <b>openai-realtime-stt</b>, with its own concurrency budget.</li>
+                <li><b>Classify.</b> <b>gpt-4.1-mini</b> returns structured output per call: caller type, one or more intents, topic and sub-topic, sentiment, post-call action, confidence, and a summary in three languages.</li>
                 <li><b>Report.</b> PostgreSQL feeds the dashboard. The same views export to PDF and Excel, or open as a view-only link.</li>
               </ol>
             </div>
@@ -509,7 +515,7 @@
           <article class="case">
             <div class="eyebrow">Case study 04 · Multilingual text</div>
             <h3>Translator and chat exports: reading conversations at scale</h3>
-            <p>Translator transcripts arrive in many languages. An LLM assigns each one to one or more of 13 fixed categories, puts the guest’s core need first, and translates it into Traditional Chinese for reviewers.</p>
+            <p>Translator transcripts arrive in many languages. <b>grok-4.6</b> assigns each one to one or more of 13 fixed categories, puts the guest’s core need first, and translates it for reviewers.</p>
             <p>Chatbot conversation exports are labelled by topic, and every turn where the AI admitted it had no answer is flagged. That list becomes the hotel’s content backlog.</p>
             <div class="tags"><span class="tag">Text classification</span><span class="tag">Translation</span><span class="tag">Content-gap detection</span><span class="tag">CSV ingestion</span></div>
           </article>
@@ -571,11 +577,30 @@
           <div class="skill"><b>Applied AI</b><span>Speech-to-text, LLM classification, structured output, evaluation of labels</span></div>
           <div class="skill"><b>Data product</b><span>Requirements, self-serve design, documentation, adoption</span></div>
         </div>
+        <h3 class="models-title">Models on the request path</h3>
+        <p class="intro">Every model call goes through one LiteLLM gateway. The job picks the model: transcription, structured labeling, or a written analysis.</p>
+        <div class="models">
+          <article class="model">
+            <div class="kind">Speech-to-text</div>
+            <h3>openai-realtime-stt</h3>
+            <p>Turns call recordings and spoken-test audio into text. ffmpeg normalizes the file first. Transcription has its own concurrency cap, separate from analysis.</p>
+          </article>
+          <article class="model">
+            <div class="kind">LLM · structured output</div>
+            <h3>gpt-4.1-mini</h3>
+            <p>Classifies each call against a fixed taxonomy. The same model clusters voice-assistant questions into themes, labels chat-export conversations, and shortens outbound link titles.</p>
+          </article>
+          <article class="model">
+            <div class="kind">LLM · narrative</div>
+            <h3>grok-4.6</h3>
+            <p>Writes the executive summary, mines keywords, answers follow-up questions in the dashboard, classifies and translates device transcripts, and labels guest-web messages.</p>
+          </article>
+        </div>
         <div class="stack">
           <div class="stack-row"><h4>Data</h4><div><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">BigQuery</span><span class="tag">Google Sheets API</span><span class="tag">S3 · MinIO</span><span class="tag">Drizzle ORM</span></div></div>
           <div class="stack-row"><h4>Backend</h4><div><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Zod</span><span class="tag">OpenAPI · Orval</span><span class="tag">Python · pandas</span></div></div>
           <div class="stack-row"><h4>Frontend</h4><div><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag">Recharts</span><span class="tag">TanStack Query</span></div></div>
-          <div class="stack-row"><h4>AI</h4><div><span class="tag">Speech-to-text</span><span class="tag">LLM structured output</span><span class="tag">LiteLLM gateway</span><span class="tag">ffmpeg</span></div></div>
+          <div class="stack-row"><h4>AI</h4><div><span class="tag">openai-realtime-stt</span><span class="tag">gpt-4.1-mini</span><span class="tag">grok-4.6</span><span class="tag">LiteLLM</span><span class="tag">ffmpeg</span></div></div>
           <div class="stack-row"><h4>Delivery</h4><div><span class="tag">Playwright</span><span class="tag">pptxgenjs</span><span class="tag">SheetJS</span><span class="tag">jsPDF</span><span class="tag">Docker Compose</span></div></div>
         </div>
       </div>
