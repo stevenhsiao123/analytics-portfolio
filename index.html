@@ -109,8 +109,6 @@
     .product:nth-child(2) { border-top-color: #2e9e6b; }
     .product:nth-child(3) { border-top-color: #4f62c9; }
     .product:nth-child(4) { border-top-color: #e09a2b; }
-    .product-head { display: flex; align-items: baseline; gap: 12px; }
-    .product-code { font-size: .78rem; font-weight: 800; letter-spacing: .13em; color: var(--muted); }
     .product > p { color: var(--muted); margin-top: 8px; }
     .product dl { margin: 20px 0 0; display: grid; grid-template-columns: 92px 1fr; gap: 10px 16px; font-size: .93rem; }
     .product dt { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
@@ -343,7 +341,7 @@
 
         <div class="products">
           <article class="product">
-            <div class="product-head"><h3>Call analysis</h3><span class="product-code">ACA</span></div>
+            <h3>Call analysis</h3>
             <p>What do callers ask for, and how much of it could AI handle?</p>
             <dl>
               <dt>Source</dt><dd>Call recordings, uploaded in bulk as audio files</dd>
@@ -352,7 +350,7 @@
             </dl>
           </article>
           <article class="product">
-            <div class="product-head"><h3>Guest web</h3><span class="product-code">GW</span></div>
+            <h3>Guest web</h3>
             <p>How do guests use the in-room web experience each month?</p>
             <dl>
               <dt>Source</dt><dd>Guest-web usage and QR scans, synced to Google Sheets by a desktop pipeline</dd>
@@ -361,7 +359,7 @@
             </dl>
           </article>
           <article class="product">
-            <div class="product-head"><h3>Voice assistant</h3><span class="product-code">AVA</span></div>
+            <h3>Voice assistant</h3>
             <p>Is the in-room assistant being used, and for what?</p>
             <dl>
               <dt>Source</dt><dd>Usage history in Google Sheets, plus a live MySQL dashboard</dd>
@@ -370,7 +368,7 @@
             </dl>
           </article>
           <article class="product">
-            <div class="product-head"><h3>Translator device</h3><span class="product-code">AVT</span></div>
+            <h3>Translator device</h3>
             <p>Which conversations need translation, and in which languages?</p>
             <dl>
               <dt>Source</dt><dd>Transcript exports from the search cluster, as CSV</dd>
@@ -421,7 +419,7 @@
           <div class="case-top">
             <div>
               <div class="eyebrow">Case study 01 · End-to-end automation</div>
-              <h3>ACA: from raw audio to an executive report</h3>
+              <h3>From raw audio to an executive report</h3>
               <p>Hotel teams had thousands of recorded calls and one way to learn what guests wanted: listen to them. I built the pipeline that replaces the listening, the spreadsheet and the report assembly.</p>
               <ol class="steps">
                 <li><b>Upload.</b> The browser sends audio straight to object storage through presigned URLs. The server records what arrived instead of proxying the files.</li>
