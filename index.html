@@ -104,11 +104,7 @@
     .card p { color: var(--muted); }
 
     /* Platform */
-    .report-shape { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 0; padding: 0; }
-    .report-shape li { background: var(--card); border-top: 3px solid var(--navy); padding: 18px 18px 20px; }
-    .report-shape b { display: block; margin-bottom: 6px; }
-    .report-shape span { color: var(--muted); font-size: .92rem; }
-    .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 28px; }
+    .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 40px; }
     .product { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: 28px; }
     .product:nth-child(2) { border-top-color: #2e9e6b; }
     .product:nth-child(3) { border-top-color: #4f62c9; }
@@ -237,7 +233,7 @@
       .stats { grid-template-columns: 1fr 1fr; margin-bottom: 64px; }
       .stat:nth-child(3) { border-left: 0; }
       .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .grid-3, .products, .case-grid, .eng, .decisions, .models, .report-shape { grid-template-columns: 1fr; }
+      .grid-3, .products, .case-grid, .eng, .decisions, .models { grid-template-columns: 1fr; }
       .case-grid .case:last-child { grid-column: auto; }
       .also, .stack-row { grid-template-columns: 1fr; gap: 12px; }
       .also ul { grid-template-columns: 1fr; }
@@ -305,7 +301,7 @@
           <p>The number a leader can defend. The action that improves it.</p>
           <ul>
             <li>Return, then the next move</li>
-            <li>Insight report for the property review</li>
+            <li>Dashboard, PDF, and the review deck</li>
           </ul>
         </aside>
       </div>
@@ -336,13 +332,7 @@
       <div class="wrap">
         <div class="eyebrow">02 / Platform</div>
         <h2>The return. Then what to do about it.</h2>
-        <p class="intro">The four products share one reporting standard. The deliverable is an insight report for the property: the result for the period, the pattern of use, and a short set of opportunities. Each opportunity names the evidence, the change, and what the hotel confirms.</p>
-        <ol class="report-shape">
-          <li><b>01 — Result</b><span>What the product absorbed in the period, and how that compares with the period before.</span></li>
-          <li><b>02 — Pattern</b><span>When guests use it, and which journeys carry the volume.</span></li>
-          <li><b>03 — Opportunities</b><span>A few changes that would raise the result, each tied to the evidence.</span></li>
-          <li><b>04 — Next step</b><span>What we will change, and what the hotel only needs to confirm.</span></li>
-        </ol>
+        <p class="intro">The four products share one reporting standard. Each review states the staff effort a product already absorbs, and the operating adjustments most likely to improve that result.</p>
 
         <div class="products">
           <article class="product">
@@ -351,7 +341,7 @@
             <dl>
               <dt>Return</dt><dd>The share of calls the voice agent already finishes.</dd>
               <dt>Action</dt><dd>Connect the systems behind the calls it still hands over. Staff the hours that still spike.</dd>
-              <dt>Output</dt><dd>Insight report, with the underlying detail</dd>
+              <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
             </dl>
           </article>
           <article class="product">
@@ -360,7 +350,7 @@
             <dl>
               <dt>Return</dt><dd>Requests guests already complete themselves, in the room.</dd>
               <dt>Action</dt><dd>Write answers for the questions the chatbot still misses. Push the paths that already convert.</dd>
-              <dt>Output</dt><dd>Insight report for the monthly review</dd>
+              <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
             </dl>
           </article>
           <article class="product">
@@ -369,7 +359,7 @@
             <dl>
               <dt>Return</dt><dd>Requests per stay the assistant absorbs before anyone is called.</dd>
               <dt>Action</dt><dd>Double down on the intents guests already use. Fix the ones that fail and fall back to staff.</dd>
-              <dt>Output</dt><dd>Insight report for the property review</dd>
+              <dt>Output</dt><dd>Dashboard, review deck</dd>
             </dl>
           </article>
           <article class="product">
@@ -378,7 +368,7 @@
             <dl>
               <dt>Return</dt><dd>Volume the device already handles, by language and by hour.</dd>
               <dt>Action</dt><dd>Place devices where those languages and hours actually peak.</dd>
-              <dt>Output</dt><dd>Insight report, shared with the property</dd>
+              <dt>Output</dt><dd>Dashboard, shared view</dd>
             </dl>
           </article>
         </div>
