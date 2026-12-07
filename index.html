@@ -88,13 +88,17 @@
     .profile-card ul { list-style: none; padding: 18px 0 0; margin: 22px 0 0; border-top: 1px solid #34557a; color: #d6e2ec; font-size: .92rem; }
     .profile-card li { padding: 3px 0; }
 
-    /* Stats */
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: var(--card); margin-bottom: 92px; }
-    .stat { padding: 26px 28px; border-left: 1px solid var(--line); }
-    .stat:first-child { border-left: 0; }
-    .stat b { display: block; font-size: 2.5rem; line-height: 1; letter-spacing: -.05em; color: var(--navy); }
-    .stat span { display: block; margin-top: 10px; font-weight: 700; }
-    .stat small { display: block; color: var(--muted); font-size: .86rem; margin-top: 2px; }
+    /* Core skills */
+    .cores { display: grid; grid-template-columns: 220px 1fr; margin-bottom: 92px; background: var(--card); border: 1px solid var(--line); box-shadow: 14px 14px 0 var(--gold); }
+    .cores-mark { background: var(--navy); color: #fff; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+    .cores-mark span { color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .cores-mark strong { display: block; margin-top: 12px; font-size: 1.45rem; line-height: 1.15; letter-spacing: -.03em; }
+    .skill-rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .skill-rail li { min-width: 0; padding: 22px 16px 20px; border-left: 1px solid var(--line); }
+    .skill-rail .n { display: block; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; }
+    .skill-rail .n::after { content: ""; display: block; width: 28px; height: 3px; margin-top: 12px; background: var(--accent); }
+    .skill-rail b { display: block; margin: 14px 0 6px; font-size: 1.02rem; line-height: 1.25; letter-spacing: -.02em; }
+    .skill-rail p { color: var(--muted); font-size: .86rem; line-height: 1.45; }
 
     /* Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
@@ -226,13 +230,20 @@
       .case-grid .case:last-child { grid-column: 1 / -1; }
       .skills { grid-template-columns: 1fr 1fr; }
     }
+    @media (max-width: 1000px) and (min-width: 781px) {
+      .cores { grid-template-columns: 1fr; box-shadow: 10px 10px 0 var(--gold); }
+      .skill-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .skill-rail li:nth-child(n+4) { border-top: 1px solid var(--line); }
+      .skill-rail li:nth-child(3n+1) { border-left: 0; }
+    }
     @media (max-width: 780px) {
       .links a:not(.nav-cta) { display: none; }
       .hero { grid-template-columns: 1fr; gap: 44px; padding: 48px 0 64px; }
       .profile-card { margin-right: 18px; }
-      .stats { grid-template-columns: 1fr 1fr; margin-bottom: 64px; }
-      .stat:nth-child(3) { border-left: 0; }
-      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .cores { grid-template-columns: 1fr; margin-bottom: 64px; margin-right: 10px; box-shadow: 10px 10px 0 var(--gold); }
+      .skill-rail { grid-template-columns: 1fr 1fr; }
+      .skill-rail li:nth-child(odd) { border-left: 0; }
+      .skill-rail li:nth-child(n+3) { border-top: 1px solid var(--line); }
       .grid-3, .products, .case-grid, .eng, .decisions, .models { grid-template-columns: 1fr; }
       .case-grid .case:last-child { grid-column: auto; }
       .also, .stack-row { grid-template-columns: 1fr; gap: 12px; }
@@ -245,9 +256,9 @@
     }
     @media (max-width: 460px) {
       .wrap { padding: 0 20px; }
-      .stats { grid-template-columns: 1fr; }
-      .stat { border-left: 0; border-top: 1px solid var(--line); }
-      .stat:first-child { border-top: 0; }
+      .skill-rail { grid-template-columns: 1fr; }
+      .skill-rail li { border-left: 0; border-top: 1px solid var(--line); }
+      .skill-rail li:first-child { border-top: 0; }
       .product dl { grid-template-columns: 1fr; gap: 2px 0; }
       .product dd { margin-bottom: 10px; }
       .kpi b { font-size: 1.25rem; }
@@ -308,11 +319,20 @@
         </aside>
       </div>
 
-      <div class="stats" aria-label="Platform at a glance">
-        <div class="stat"><b>4</b><span>Analysis products</span><small>Calls, voice assistant, translator, guest web</small></div>
-        <div class="stat"><b>6</b><span>Source systems</span><small>Audio, Sheets, MySQL, SQL Server, BigQuery, OpenSearch</small></div>
-        <div class="stat"><b>49</b><span>Call sub-topics</span><small>Across 11 topics in one fixed taxonomy</small></div>
-        <div class="stat"><b>3</b><span>Interface languages</span><small>English, 繁體中文, 日本語</small></div>
+      <div class="cores" id="skills" aria-label="Core skills">
+        <div class="cores-mark">
+          <div>
+            <span>Core skills</span>
+            <strong>What this role is hired to own.</strong>
+          </div>
+        </div>
+        <ol class="skill-rail">
+          <li><span class="n">01</span><b>Metric design</b><p>Question, measure, and the operating move.</p></li>
+          <li><span class="n">02</span><b>Data pipelines</b><p>Six sources into one queryable model.</p></li>
+          <li><span class="n">03</span><b>Analytics apps</b><p>Dashboard, PDF, Excel, and the review deck.</p></li>
+          <li><span class="n">04</span><b>Cost-effective AI</b><p>The most efficient model for each step.</p></li>
+          <li><span class="n">05</span><b>Data quality</b><p>The batch finishes. The label holds.</p></li>
+        </ol>
       </div>
     </div>
 
