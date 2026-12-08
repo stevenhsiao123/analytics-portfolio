@@ -94,9 +94,11 @@
     .cores-mark span { color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     .cores-mark strong { display: block; margin-top: 12px; font-size: 1.45rem; line-height: 1.15; letter-spacing: -.03em; }
     .skill-rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .skill-rail li { min-width: 0; padding: 22px 16px 20px; border-left: 1px solid var(--line); }
-    .skill-rail .n { display: block; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; }
-    .skill-rail .n::after { content: ""; display: block; width: 28px; height: 3px; margin-top: 12px; background: var(--accent); }
+    .skill-rail li { position: relative; min-width: 0; padding: 22px 16px 20px; border-left: 1px solid var(--line); }
+    .skill-rail .n { display: block; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; line-height: 1; }
+    .skill-rail .n::after { content: ""; display: block; width: calc(100% + 33px); height: 2px; margin-top: 12px; background: var(--gold); }
+    .skill-rail li:last-child .n::after { width: 36px; }
+    .skill-rail li:not(:last-child)::after { content: ""; position: absolute; z-index: 1; top: 43px; right: -4px; width: 7px; height: 7px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); transform: rotate(45deg); }
     .skill-rail b { display: block; margin: 14px 0 6px; font-size: 1.02rem; line-height: 1.25; letter-spacing: -.02em; }
     .skill-rail p { color: var(--muted); font-size: .86rem; line-height: 1.45; }
 
@@ -223,6 +225,9 @@
     footer p { max-width: 620px; }
 
     @media (max-width: 1000px) {
+      .skill-rail .n::after,
+      .skill-rail li:last-child .n::after { width: 28px; }
+      .skill-rail li::after { display: none; }
       .flow { grid-template-columns: 1fr; gap: 24px; }
       .stage::after { top: auto; bottom: -19px; right: 50%; transform: translateX(50%) rotate(135deg); }
       .case-top { grid-template-columns: minmax(0, 1fr); }
