@@ -101,6 +101,9 @@
     .skill-rail li:not(:last-child)::after { content: ""; position: absolute; z-index: 1; top: 43px; right: -4px; width: 7px; height: 7px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); transform: rotate(45deg); }
     .skill-rail b { display: block; margin: 14px 0 6px; font-size: 1.02rem; line-height: 1.25; letter-spacing: -.02em; }
     .skill-rail p { color: var(--muted); font-size: .86rem; line-height: 1.45; }
+    .skill-rail li > p:not(.ex) { min-height: 6.5rem; }
+    .skill-rail .ex { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); font-size: .8rem; line-height: 1.4; }
+    .skill-rail .ex span { display: block; margin-bottom: 4px; color: var(--accent); font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 
     /* Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
@@ -225,6 +228,7 @@
     footer p { max-width: 620px; }
 
     @media (max-width: 1000px) {
+      .skill-rail li > p:not(.ex) { min-height: 0; }
       .skill-rail .n::after,
       .skill-rail li:last-child .n::after { width: 28px; }
       .skill-rail li::after { display: none; }
@@ -332,11 +336,11 @@
           </div>
         </div>
         <ol class="skill-rail">
-          <li><span class="n">01</span><b>Metric design</b><p>Question, measure, and the operating move.</p></li>
-          <li><span class="n">02</span><b>Data pipelines</b><p>Raw audio, BigQuery, OpenSearch, MySQL, SQL Server, and Google Sheets into one model.</p></li>
-          <li><span class="n">03</span><b>Cost-effective AI</b><p>The most efficient model for each step.</p></li>
-          <li><span class="n">04</span><b>Data quality</b><p>The batch finishes. The label holds.</p></li>
-          <li><span class="n">05</span><b>Executive reports</b><p>Dashboard, PDF, Excel, and the review deck, produced automatically.</p></li>
+          <li><span class="n">01</span><b>Metric design</b><p>Question, measure, and the operating move.</p><p class="ex"><span>In the flow</span>Only a room-guest message enters the measure, and only as Inquiry or Request with a category from the fixed list.</p></li>
+          <li><span class="n">02</span><b>Data pipelines</b><p>Raw audio, BigQuery, OpenSearch, MySQL, SQL Server, and Google Sheets into one model.</p><p class="ex"><span>In the flow</span>OpenSearch documents land in MySQL, 1,000 at a time. The nested message text becomes its own column, and the next run rewinds five minutes.</p></li>
+          <li><span class="n">03</span><b>Cost-effective AI</b><p>The most efficient model for each step.</p><p class="ex"><span>In the flow</span>A message that already has a label is skipped. grok-4.6 may return only those two intents and one allowed category, within 100 tokens.</p></li>
+          <li><span class="n">04</span><b>Data quality</b><p>The batch finishes. The label holds.</p><p class="ex"><span>In the flow</span>conversation_created is dropped. A full batch stops before its last timestamp, and a repeated document updates the same row.</p></li>
+          <li><span class="n">05</span><b>Executive reports</b><p>Dashboard, PDF, Excel, and the review deck, produced automatically.</p><p class="ex"><span>In the flow</span>The date filter on the dashboard is the date filter on the monthly workbook.</p></li>
         </ol>
       </div>
     </div>
