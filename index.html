@@ -371,7 +371,7 @@
             <p>What share of staff-handled calls, and labor hours, can the AI call agent cover in each scenario?</p>
             <dl>
               <dt>Return</dt><dd>The share of calls the agent covers, and the labor hours that saves. With no system connected, it answers FAQ. Each system connected after that raises the rate.</dd>
-              <dt>Action</dt><dd>Adopt on the FAQ baseline, then connect the system that adds the most. A call counts only when every subtopic on it is covered, so the case is not overstated.</dd>
+              <dt>Action</dt><dd>Adopt on the FAQ baseline, then connect the system that adds the most. A call counts only when every subtopic on it is covered. Calls that are too short, invalid, or a wrong number stay out, so the case is not overstated.</dd>
               <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
             </dl>
           </article>
@@ -448,7 +448,7 @@
               <p class="ask">Question</p>
               <h3>What share of staff-handled calls, and labor hours, can the AI call agent cover in each scenario?</h3>
               <dl>
-                <dt>Metric</dt><dd>Two KPIs. Automation rate: the share of staff-handled calls the agent covers in each scenario. Hours saved: the labor hours that rate takes off the team. A call counts only when every subtopic on that call is on the scenario’s list. Internal staff calls stay out.</dd>
+                <dt>Metric</dt><dd>Two KPIs. Automation rate: the share of staff-handled calls the agent covers in each scenario. Hours saved: the labor hours that rate takes off the team. A call counts only when every subtopic on that call is on the scenario’s list. Calls that are too short, invalid, or a wrong number stay out, and so do internal staff calls.</dd>
                 <dt>Build</dt><dd>Raw call recordings are transcribed, classified against one taxonomy, and stored once. Every output reads that same number.</dd>
                 <dt>Decision</dt><dd>Whether to adopt the agent, and which system to connect next. With no system connected, it answers FAQ. Each system connected after that, starting with task management, raises the rate.</dd>
                 <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
