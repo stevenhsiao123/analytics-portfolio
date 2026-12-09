@@ -119,9 +119,12 @@
     .product:nth-child(3) { border-top-color: #4f62c9; }
     .product:nth-child(4) { border-top-color: #e09a2b; }
     .product > p { color: var(--muted); margin-top: 8px; }
-    .product dl { margin: 20px 0 0; display: grid; grid-template-columns: 92px 1fr; gap: 10px 16px; font-size: .93rem; }
-    .product dt { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-    .product dd { margin: 0; }
+    .product dl, .case dl { margin: 20px 0 0; display: grid; grid-template-columns: 92px 1fr; gap: 10px 16px; font-size: .93rem; }
+    .product dt, .case dt { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+    .product dd, .case dd { margin: 0; }
+    .case .ask { margin: 16px 0 0; color: var(--accent); font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .case .ask + h3 { margin-top: 4px; }
+    .case dl + p { margin-top: 16px; color: var(--muted); }
 
     /* Architecture */
     .arch { margin-top: 56px; background: var(--navy); color: #fff; padding: 34px; }
@@ -268,8 +271,8 @@
       .skill-rail { grid-template-columns: 1fr; }
       .skill-rail li { border-left: 0; border-top: 1px solid var(--line); }
       .skill-rail li:first-child { border-top: 0; }
-      .product dl { grid-template-columns: 1fr; gap: 2px 0; }
-      .product dd { margin-bottom: 10px; }
+      .product dl, .case dl { grid-template-columns: 1fr; gap: 2px 0; }
+      .product dd, .case dd { margin-bottom: 10px; }
       .kpi b { font-size: 1.25rem; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -438,16 +441,21 @@
     <section id="work">
       <div class="wrap">
         <div class="eyebrow">03 / Case studies</div>
-        <h2>The decision, then the build.</h2>
-        <p class="intro">Each product exists so a leader can act. The build is what makes that number hold up.</p>
+        <h2>The question, then the return.</h2>
+        <p class="intro">Each case starts with the question a leader has to answer, then the return, the action, and the output.</p>
 
         <article class="case featured">
           <div class="case-top">
             <div>
               <div class="eyebrow">Case study 01 · End-to-end reporting</div>
-              <h3>From a raw recording to the coverage number leadership asks for</h3>
-              <p>The starting point was the audio file. The question was how much of the phone workload the agent can finish, in each scenario. I designed the report around that question, and the taxonomy that makes the answer possible: a call has one intent and can carry several subtopics. The rate is counted per call. It counts only when every subtopic on that call is on the scenario’s list, and the labels do not conflict.</p>
-              <p>The pipeline exists to repeat that report. Recordings are transcribed, classified against the taxonomy, and stored once. The dashboard, the PDF, and the spreadsheet all read that same structure. A leader sees the coverage, and where a person or another system is still required.</p>
+              <p class="ask">Question</p>
+              <h3>How much of the phone workload can the agent finish, in each scenario?</h3>
+              <dl>
+                <dt>Return</dt><dd>The share of calls a scenario finishes in full. A call has one intent and can have several subtopics. It counts only when every subtopic on that call is on the scenario’s list.</dd>
+                <dt>Action</dt><dd>Keep the labels from conflicting. Connect the system behind any subtopic the scenario still cannot finish.</dd>
+                <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
+              </dl>
+              <p>Raw call recordings are transcribed, classified, and stored once, so those three outputs read the same number.</p>
             </div>
             <div>
               <div class="mock" role="img" aria-label="Illustration of the call analysis dashboard with sample data: KPI cards, intent share, top topics and calls by hour of day">
@@ -508,23 +516,38 @@
         <div class="case-grid">
           <article class="case">
             <div class="eyebrow">Case study 02 · Guest web</div>
-            <h3>What to staff or fix in the guest’s digital journey</h3>
-            <p>The leadership question is monthly: which QR and in-room paths convert, and which chatbot questions still have no answer.</p>
-            <p>A desktop pipeline lands the usage in Google Sheets. The monthly PDF is the dashboard itself, rendered in headless Chromium, so the number in the meeting matches the screen.</p>
+            <p class="ask">Question</p>
+            <h3>How much guest demand never reaches the desk?</h3>
+            <dl>
+              <dt>Return</dt><dd>Requests guests already complete themselves.</dd>
+              <dt>Action</dt><dd>Write answers the chatbot still misses. Push the paths that already convert.</dd>
+              <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
+            </dl>
+            <p>The monthly PDF is the dashboard itself, so the number in the meeting matches the screen.</p>
             <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Playwright</span><span class="tag">Monthly PDF</span></div>
           </article>
           <article class="case">
             <div class="eyebrow">Case study 03 · Voice assistant</div>
-            <h3>Whether usage per stay justifies the rollout</h3>
-            <p>Per-stay usage is usage events divided by activated rooms in the same year. Only years present in both counts are shown.</p>
-            <p>The intent payload arrives as JSON in OpenSearch. I flatten hotel, date, event type, and category into MySQL, and the same filtered view exports to the PPTX.</p>
+            <p class="ask">Question</p>
+            <h3>How much in-room demand never becomes a call?</h3>
+            <dl>
+              <dt>Return</dt><dd>Requests per stay the assistant absorbs before anyone is called.</dd>
+              <dt>Action</dt><dd>Double down on intents guests already use. Fix the ones that fail and fall back to staff.</dd>
+              <dt>Output</dt><dd>Dashboard, PPTX</dd>
+            </dl>
+            <p>The intent payload arrives as JSON and is flattened, so the same filtered view exports to the PPTX.</p>
             <div class="tags"><span class="tag">OpenSearch</span><span class="tag">MySQL</span><span class="tag">KPI definition</span><span class="tag">PPTX</span></div>
           </article>
           <article class="case">
             <div class="eyebrow">Case study 04 · Translator and chat</div>
-            <h3>Which guest needs still have no answer</h3>
-            <p>Leaders need the gap, not the raw transcript. grok-4.6 files each translator conversation under one of 13 categories, with the guest’s core need first, and translates it for the reviewer.</p>
-            <p>On chatbot exports, every turn where the assistant admitted it had no answer is flagged. That list is the content to write next.</p>
+            <p class="ask">Question</p>
+            <h3>Which guest needs still have no answer?</h3>
+            <dl>
+              <dt>Return</dt><dd>The turns where the assistant admitted it had no answer, by category.</dd>
+              <dt>Action</dt><dd>Write those answers next. Place devices where the languages and hours already peak.</dd>
+              <dt>Output</dt><dd>Dashboard, shared view</dd>
+            </dl>
+            <p>grok-4.6 files each conversation under one fixed category, with the guest’s need first.</p>
             <div class="tags"><span class="tag">grok-4.6</span><span class="tag">13 categories</span><span class="tag">Content backlog</span></div>
           </article>
         </div>
