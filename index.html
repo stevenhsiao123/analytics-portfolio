@@ -161,10 +161,10 @@
     .decision { background: #fff; border: 1px solid #c9dedd; padding: 22px; }
     .decision b { display: block; margin-bottom: 6px; }
     .decision span { color: var(--muted); font-size: .95rem; }
-    .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .case.report { background: #f4faf6; border-color: #cfe3d6; }
+    .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .case-grid .case { margin-top: 0; display: flex; flex-direction: column; }
-    .case-grid .case:nth-child(1) { background: var(--gold-soft); border-color: #f0dfb6; }
-    .case-grid .case:nth-child(2) { background: var(--blue-soft); border-color: #cfdaf0; }
+    .case-grid .case:nth-child(1) { background: var(--blue-soft); border-color: #cfdaf0; }
     .tags { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { display: inline-block; border: 1px solid #b7c2cf; padding: 3px 10px; border-radius: 99px; color: var(--muted); font-size: .76rem; font-weight: 600; background: rgba(255, 255, 255, .55); }
     .also { margin-top: 18px; padding: 26px 34px; border: 1px solid var(--line); background: var(--card); display: grid; grid-template-columns: 180px 1fr; gap: 24px; }
@@ -195,6 +195,11 @@
     .hbar span:nth-child(2) { height: 8px; background: #edf2f7; border-radius: 99px; overflow: hidden; }
     .hbar span:nth-child(2) i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
     .hbar span:last-child { text-align: right; font-weight: 700; color: var(--ink); }
+    .hours { display: flex; align-items: flex-end; gap: 3px; height: 84px; margin-top: 12px; border-bottom: 1px solid var(--line); }
+    .hours i { flex: 1; background: #b7dfc8; border-radius: 2px 2px 0 0; min-height: 2px; }
+    .hours i.peak { background: #2e9e6b; }
+    .axis { display: flex; justify-content: space-between; font-size: .66rem; color: var(--muted); margin-top: 4px; }
+    .mock.guest .hbar span:nth-child(2) i { background: #2e9e6b; }
     .mock-note { font-size: .82rem; color: var(--muted); margin-top: 12px; }
 
     /* Engineering */
@@ -237,7 +242,6 @@
       .stage::after { top: auto; bottom: -19px; right: 50%; transform: translateX(50%) rotate(135deg); }
       .case-top { grid-template-columns: minmax(0, 1fr); }
       .case-grid, .eng { grid-template-columns: 1fr 1fr; }
-      .case-grid .case:last-child { grid-column: 1 / -1; }
       .skills { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 1000px) and (min-width: 781px) {
@@ -494,19 +498,53 @@
           </div>
         </article>
 
+        <article class="case report">
+          <div class="case-top">
+            <div>
+              <div class="eyebrow">Case study 02 · Guest web</div>
+              <p class="ask">Question</p>
+              <h3>How many labor hours never reach the desk?</h3>
+              <dl>
+                <dt>Metric</dt><dd>Hours saved: the labor guests cover themselves. Page scans and chatbot answers show the demand behind it. Test traffic stays out.</dd>
+                <dt>Build</dt><dd>Web events and chat logs feed one dashboard. The monthly PDF is rendered from that same page.</dd>
+                <dt>Decision</dt><dd>Which questions to answer next, and which hours to staff. Demand climbs through the evening.</dd>
+                <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
+              </dl>
+            </div>
+            <div>
+              <div class="mock guest" role="img" aria-label="Illustration of the guest web monthly report with sample data: hours saved, demand by hour, and the questions guests ask most">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Guest web · Monthly report</span><span class="sample">Sample data</span></div>
+                <div class="mock-body">
+                  <div class="kpis">
+                    <div class="kpi"><small>Hours saved</small><b>42h</b></div>
+                    <div class="kpi"><small>Page scans</small><b>980</b></div>
+                    <div class="kpi"><small>Chat answers</small><b>64</b></div>
+                  </div>
+                  <div class="panel">
+                    <small>Demand by hour</small>
+                    <div class="hours">
+                      <i style="height:12%"></i><i style="height:8%"></i><i style="height:5%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:6%"></i><i style="height:10%"></i><i style="height:16%"></i><i style="height:22%"></i><i style="height:28%"></i><i style="height:34%"></i><i style="height:40%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:58%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:84%"></i><i class="peak" style="height:94%"></i><i class="peak" style="height:100%"></i><i class="peak" style="height:88%"></i><i style="height:70%"></i><i style="height:48%"></i><i style="height:26%"></i>
+                    </div>
+                    <div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+                  </div>
+                  <div class="panel">
+                    <small>Questions asked most</small>
+                    <div class="hbars">
+                      <div class="hbar"><span>Breakfast hours</span><span><i style="width:100%"></i></span><span>22</span></div>
+                      <div class="hbar"><span>Wi-Fi access</span><span><i style="width:73%"></i></span><span>16</span></div>
+                      <div class="hbar"><span>Dining location</span><span><i style="width:59%"></i></span><span>13</span></div>
+                      <div class="hbar"><span>Facility hours</span><span><i style="width:41%"></i></span><span>9</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mock-note">Illustration of the monthly report. The figures are sample data, not client results.</p>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Playwright</span><span class="tag">Monthly PDF</span></div>
+        </article>
+
         <div class="case-grid">
-          <article class="case">
-            <div class="eyebrow">Case study 02 · Guest web</div>
-            <p class="ask">Question</p>
-            <h3>How many labor hours never reach the desk?</h3>
-            <dl>
-              <dt>Metric</dt><dd>Labor hours guests cover themselves, across scans, service requests, orders, and chatbot answers. Test traffic stays out.</dd>
-              <dt>Build</dt><dd>Web events and chat logs feed one dashboard. The monthly PDF is rendered from that same page.</dd>
-              <dt>Decision</dt><dd>Which questions to answer next, and which paths, hours, and locations to promote.</dd>
-              <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
-            </dl>
-            <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Playwright</span><span class="tag">Monthly PDF</span></div>
-          </article>
           <article class="case">
             <div class="eyebrow">Case study 03 · Voice assistant</div>
             <p class="ask">Question</p>
