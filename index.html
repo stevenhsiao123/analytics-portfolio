@@ -441,8 +441,8 @@
     <section id="work">
       <div class="wrap">
         <div class="eyebrow">03 / Case studies</div>
-        <h2>The question, then the return.</h2>
-        <p class="intro">Each case starts with the question a leader has to answer, then the return, the action, and the output.</p>
+        <h2>The question. Then how the number is built.</h2>
+        <p class="intro">Each case starts with the question a leader has to answer. Then the metric, the build, the decision it supports, and the output.</p>
 
         <article class="case featured">
           <div class="case-top">
@@ -451,11 +451,11 @@
               <p class="ask">Question</p>
               <h3>How many labor hours can the agent take off the phone, in each scenario?</h3>
               <dl>
-                <dt>Return</dt><dd>The labor hours each scenario already saves. Internal staff calls stay out. A call counts only when every subtopic on that call is on the scenario’s list, so the hours are not overstated.</dd>
-                <dt>Action</dt><dd>Connect the system behind the topics that still transfer. Those are the next hours to take off the team. Staff the hours and weekdays where volume still lands.</dd>
-                <dt>Output</dt><dd>Dashboard, PDF, Excel. The PDF leads with hours saved by scenario, then who called and what happened after, the topics, and when the calls arrive.</dd>
+                <dt>Metric</dt><dd>Labor hours saved per scenario. A call counts only when every subtopic on that call is on the scenario’s list. Internal staff calls stay out.</dd>
+                <dt>Build</dt><dd>Raw call recordings are transcribed, classified against one taxonomy, and stored once. Every output reads that same number.</dd>
+                <dt>Decision</dt><dd>Which system to connect next, and which hours still need staff.</dd>
+                <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
               </dl>
-              <p>Raw call recordings are transcribed, classified, and stored once, so those three outputs read the same number.</p>
             </div>
             <div>
               <div class="mock" role="img" aria-label="Illustration of the call analysis dashboard with sample data: KPI cards, intent share, top topics and calls by hour of day">
@@ -519,11 +519,11 @@
             <p class="ask">Question</p>
             <h3>How many labor hours never reach the desk?</h3>
             <dl>
-              <dt>Return</dt><dd>The labor hours guests already cover themselves: scans, service requests, orders, and chatbot answers.</dd>
-              <dt>Action</dt><dd>Answer the questions asked most often. Promote what already converts, at the hours and locations where demand peaks.</dd>
-              <dt>Output</dt><dd>Dashboard, monthly PDF. The PDF opens on that scorecard, then hour, location, category, and the questions guests ask most.</dd>
+              <dt>Metric</dt><dd>Labor hours guests cover themselves, across scans, service requests, orders, and chatbot answers. Test traffic stays out.</dd>
+              <dt>Build</dt><dd>Web events and chat logs feed one dashboard. The monthly PDF is rendered from that same page.</dd>
+              <dt>Decision</dt><dd>Which questions to answer next, and which paths, hours, and locations to promote.</dd>
+              <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
             </dl>
-            <p>The monthly PDF is the dashboard itself, so the number in the meeting matches the screen.</p>
             <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Playwright</span><span class="tag">Monthly PDF</span></div>
           </article>
           <article class="case">
@@ -531,11 +531,11 @@
             <p class="ask">Question</p>
             <h3>How many labor hours never become a call?</h3>
             <dl>
-              <dt>Return</dt><dd>The labor hours saved per stay, before anyone is called.</dd>
-              <dt>Action</dt><dd>Double down on intents guests already use. Fix the ones that fail and put the hours back on staff.</dd>
+              <dt>Metric</dt><dd>Labor hours saved per stay. Usage is counted against the rooms activated in the same year.</dd>
+              <dt>Build</dt><dd>The intent payload arrives as JSON. I flatten it into columns, so the dashboard and the PPTX use the same filter.</dd>
+              <dt>Decision</dt><dd>Which intents to promote, and which failing ones to fix first.</dd>
               <dt>Output</dt><dd>Dashboard, PPTX</dd>
             </dl>
-            <p>The intent payload arrives as JSON and is flattened, so the same filtered view exports to the PPTX.</p>
             <div class="tags"><span class="tag">OpenSearch</span><span class="tag">MySQL</span><span class="tag">KPI definition</span><span class="tag">PPTX</span></div>
           </article>
           <article class="case">
@@ -543,11 +543,11 @@
             <p class="ask">Question</p>
             <h3>How many labor hours no longer need a bilingual staff member?</h3>
             <dl>
-              <dt>Return</dt><dd>The labor hours the device already covers, by language and by hour.</dd>
-              <dt>Action</dt><dd>Place devices where those languages and hours peak. Write the answers still missing, so those hours stay off the team.</dd>
+              <dt>Metric</dt><dd>Labor hours the device covers, by language and by hour.</dd>
+              <dt>Build</dt><dd>grok-4.6 files each conversation under one fixed category, with the guest’s need first.</dd>
+              <dt>Decision</dt><dd>Where to place devices, and which answers to write next.</dd>
               <dt>Output</dt><dd>Dashboard, shared view</dd>
             </dl>
-            <p>grok-4.6 files each conversation under one fixed category, with the guest’s need first.</p>
             <div class="tags"><span class="tag">grok-4.6</span><span class="tag">13 categories</span><span class="tag">Content backlog</span></div>
           </article>
         </div>
