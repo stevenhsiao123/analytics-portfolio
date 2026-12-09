@@ -373,8 +373,8 @@
             <h3>Call analysis</h3>
             <p>How much of the phone workload can the agent finish, in each scenario?</p>
             <dl>
-              <dt>Return</dt><dd>The share of calls a scenario finishes in full. A call has one intent and can have several subtopics. It counts only when every subtopic on that call is on the scenario’s list.</dd>
-              <dt>Action</dt><dd>Keep the labels consistent, so they do not conflict. Connect the system behind any subtopic the scenario still cannot finish.</dd>
+              <dt>Return</dt><dd>The automation rate for each scenario, and the staff time that rate already absorbs. A call has one intent and can have several subtopics. It counts only when every subtopic on that call is on the scenario’s list.</dd>
+              <dt>Action</dt><dd>Keep the labels consistent, so they do not conflict. Connect the system behind any topic that still transfers to a person.</dd>
               <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
             </dl>
           </article>
@@ -382,8 +382,8 @@
             <h3>Guest web</h3>
             <p>How much guest demand never reaches the desk?</p>
             <dl>
-              <dt>Return</dt><dd>Requests guests already complete themselves, in the room.</dd>
-              <dt>Action</dt><dd>Write answers for the questions the chatbot still misses. Push the paths that already convert.</dd>
+              <dt>Return</dt><dd>The scans, requests, orders, and answers guests already complete themselves, and the labor hours that work absorbs.</dd>
+              <dt>Action</dt><dd>Write the questions guests ask most. Push the paths, hours, and locations that already convert.</dd>
               <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
             </dl>
           </article>
@@ -451,9 +451,9 @@
               <p class="ask">Question</p>
               <h3>How much of the phone workload can the agent finish, in each scenario?</h3>
               <dl>
-                <dt>Return</dt><dd>The share of calls a scenario finishes in full. A call has one intent and can have several subtopics. It counts only when every subtopic on that call is on the scenario’s list.</dd>
-                <dt>Action</dt><dd>Keep the labels from conflicting. Connect the system behind any subtopic the scenario still cannot finish.</dd>
-                <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
+                <dt>Return</dt><dd>Automation by scenario, and the staff time each scenario already absorbs. Internal staff calls stay out of the rate. A call counts only when every subtopic on that call is on the scenario’s list.</dd>
+                <dt>Action</dt><dd>Connect the system behind the topics that still transfer. Staff the hours and weekdays where the volume actually lands.</dd>
+                <dt>Output</dt><dd>Dashboard, PDF, Excel. The PDF leads with automation by scenario, then who called and what happened after, the topics, and when the calls arrive.</dd>
               </dl>
               <p>Raw call recordings are transcribed, classified, and stored once, so those three outputs read the same number.</p>
             </div>
@@ -463,7 +463,7 @@
                 <div class="mock-body">
                   <div class="kpis">
                     <div class="kpi"><small>Calls analyzed</small><b>1,240</b></div>
-                    <div class="kpi"><small>Manual work covered</small><b>61%</b></div>
+                    <div class="kpi"><small>Automation rate</small><b>61%</b></div>
                     <div class="kpi"><small>Peak window</small><b>09–11</b></div>
                   </div>
                   <div class="panels">
@@ -519,9 +519,9 @@
             <p class="ask">Question</p>
             <h3>How much guest demand never reaches the desk?</h3>
             <dl>
-              <dt>Return</dt><dd>Requests guests already complete themselves.</dd>
-              <dt>Action</dt><dd>Write answers the chatbot still misses. Push the paths that already convert.</dd>
-              <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
+              <dt>Return</dt><dd>What guests already finish themselves: scans, service requests, orders, and chatbot answers, and the labor hours that work absorbs.</dd>
+              <dt>Action</dt><dd>Answer the questions asked most often. Promote what already converts, at the hours and locations where demand peaks.</dd>
+              <dt>Output</dt><dd>Dashboard, monthly PDF. The PDF opens on that scorecard, then hour, location, category, and the questions guests ask most.</dd>
             </dl>
             <p>The monthly PDF is the dashboard itself, so the number in the meeting matches the screen.</p>
             <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Playwright</span><span class="tag">Monthly PDF</span></div>
