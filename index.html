@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Min-Wen Hsiao | Senior Analytics Engineer</title>
-  <meta name="description" content="Min-Wen Hsiao, senior analytics engineer. End to end, from the data pipeline to the automatic production of an executive-ready report." />
+  <meta name="description" content="Min-Wen Hsiao, senior analytics engineer. End to end, from the data pipeline to the operating decision a leader can take." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Min-Wen Hsiao | Senior Analytics Engineer" />
-  <meta property="og:description" content="From the data pipeline to the executive-ready report, owned end to end." />
+  <meta property="og:description" content="From the data pipeline to the operating decision, owned end to end." />
   <meta name="theme-color" content="#102c4c" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102c4c'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='700' fill='%23ffca6b' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E" />
   <style>
@@ -259,6 +259,7 @@
       .skill-rail li:nth-child(odd) { border-left: 0; }
       .skill-rail li:nth-child(n+3) { border-top: 1px solid var(--line); }
       .grid-3, .products, .case-grid, .eng, .decisions, .models { grid-template-columns: 1fr; }
+      .scen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .case-grid .case:last-child { grid-column: auto; }
       .also, .stack-row { grid-template-columns: 1fr; gap: 12px; }
       .also ul { grid-template-columns: 1fr; }
@@ -275,6 +276,7 @@
       .product dl, .case dl { grid-template-columns: 1fr; gap: 2px 0; }
       .product dd, .case dd { margin-bottom: 10px; }
       .kpi b { font-size: 1.25rem; }
+      .scen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -311,8 +313,8 @@
       <div class="hero">
         <div>
           <div class="eyebrow">Senior analytics engineer</div>
-          <h1>From the data pipeline<br><em>to the executive-ready report.</em></h1>
-          <p class="lede">I’m Min-Wen Hsiao, a senior analytics engineer. I build the whole path, from the data pipeline to the automatic production of an executive-ready report. That includes the question, the measure that answers it, and the most efficient, cost-effective AI model for each step. Leadership sees the labor hours a product already saves, and the change most likely to save the next block.</p>
+          <h1>From the data pipeline<br><em>to the operating decision.</em></h1>
+          <p class="lede">I’m Min-Wen Hsiao, a senior analytics engineer. I build the whole path, from the data pipeline to the briefing a leader can act on. That includes the question, the measure that answers it, and the most efficient, cost-effective AI model for each step. Before a product is live, call analysis already shows peak load, busy-line leakage, booking opportunity, and the first system to connect.</p>
           <div class="actions">
             <a class="btn primary" href="#work">View the work</a>
             <a class="btn secondary" href="https://www.linkedin.com/in/min-wen-hsiao-6b1565209/" rel="noopener">LinkedIn</a>
@@ -322,12 +324,12 @@
           <div class="monogram" aria-hidden="true">MWH</div>
           <strong>Min-Wen Hsiao</strong>
           <div class="role-meta">Senior analytics engineer</div>
-          <p>End to end: the pipeline, then the executive-ready report.</p>
+          <p>End to end: the pipeline, then the operating decision.</p>
           <ul>
             <li>Question, measure, and pipeline</li>
             <li>The most efficient, cost-effective AI model</li>
             <li>Automatic dashboard, PDF, Excel, PPTX</li>
-            <li>Labor hours saved, then the next block</li>
+            <li>Efficiency and revenue, then the next move</li>
           </ul>
         </aside>
       </div>
@@ -336,15 +338,15 @@
         <div class="cores-mark">
           <div>
             <span>Full-stack analytics engineering</span>
-            <strong>End to end, from pipeline to executive-ready report.</strong>
+            <strong>End to end, from pipeline to the operating decision.</strong>
           </div>
         </div>
         <ol class="skill-rail">
-          <li><span class="n">01</span><b>Metric design</b><p>Question, measure, and the operating move.</p><p class="ex">KPI design · decision-ready metric</p></li>
+          <li><span class="n">01</span><b>Metric design</b><p>Turn a business question into a measure the pipeline can compute and a leader can act on. For example, automation rate and hours saved, counted per call, with short, invalid, and staff calls kept out.</p><p class="ex">KPI design · grain · inclusion rules</p></li>
           <li><span class="n">02</span><b>Data pipelines</b><p>Raw call recording audio, BigQuery, OpenSearch, MySQL, SQL Server, and Google Sheets into one model.</p><p class="ex">End-to-end ETL · source to model</p></li>
           <li><span class="n">03</span><b>Cost-effective AI</b><p>openai-realtime-stt, gpt-4.1-mini, and grok-4.6. The most efficient one for each step.</p><p class="ex">Model fit · volume · cost</p></li>
           <li><span class="n">04</span><b>Data quality</b><p>For example, if a sync stops and runs again, the same record is updated, not counted twice. Test traffic and test data never become guest demand.</p><p class="ex">Counted once · test traffic and test data stay out</p></li>
-          <li><span class="n">05</span><b>Executive reports</b><p>Dashboard, PDF, Excel, and PPTX, produced automatically.</p><p class="ex">Automated executive reporting</p></li>
+          <li><span class="n">05</span><b>Executive reports</b><p>An executive briefing, produced automatically: current state, opportunity, routing, and the next step.</p><p class="ex">Dashboard · PDF · Excel · PPTX</p></li>
         </ol>
       </div>
     </div>
@@ -358,7 +360,7 @@
           <article class="decision"><b>Which question gets a product</b><span>A product exists only when a leader can act on the answer. Calls, guest web, the voice assistant, and the translator each get one question, and they share one reporting layer.</span></article>
           <article class="decision"><b>Which field becomes a column</b><span>Voice-assistant events arrive in OpenSearch with the intent payload as JSON. I promote hotel, date, event type, and category into MySQL columns, so a leader filters the dashboard with an ordinary query.</span></article>
           <article class="decision"><b>Which AI model is most efficient</b><span>Audio goes to a speech model. Every-call classification uses the smaller model, because the answer is a fixed schema and the volume is high. Writing a leader will read stays on the stronger model.</span></article>
-          <article class="decision"><b>Which report they can act on</b><span>One metric definition feeds the dashboard, the PDF, and the slides. The page a leader opens shows the labor hours already saved, and the hours still on the team.</span></article>
+          <article class="decision"><b>Which report they can act on</b><span>One metric definition feeds the dashboard, the PDF, and the slides. The page a leader opens answers three things: what the phones are busy with, where revenue or labor hours are leaking, and what to do in the first week after the agent goes live.</span></article>
         </div>
       </div>
     </section>
@@ -366,8 +368,8 @@
     <section id="platform">
       <div class="wrap">
         <div class="eyebrow">02 / Platform</div>
-        <h2>The labor hours saved. Then how to save more.</h2>
-        <p class="intro">Each review opens with the labor hours a product already saves. The next line is the change that saves the following block of hours.</p>
+        <h2>Operational efficiency. Then the revenue still on the table.</h2>
+        <p class="intro">Each review opens with where labor hours and bookings are going today. The next line is the move that recovers the following block of hours, or the booking that would otherwise be lost.</p>
 
         <div class="products">
           <article class="product">
@@ -384,7 +386,7 @@
             <p>How many labor hours never reach the desk?</p>
             <dl>
               <dt>Return</dt><dd>The labor hours guests already cover themselves, across scans, requests, orders, and answers.</dd>
-              <dt>Action</dt><dd>Write the questions guests ask most. Push the paths, hours, and locations that already save staff time.</dd>
+              <dt>Action</dt><dd>Write the questions guests ask most. Put breakfast, hours, and add-on details on the paths guests already use, so the desk stays free for arrivals.</dd>
               <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
             </dl>
           </article>
@@ -393,7 +395,7 @@
             <p>How many labor hours never become a call?</p>
             <dl>
               <dt>Return</dt><dd>The labor hours saved per stay, before anyone is called.</dd>
-              <dt>Action</dt><dd>Double down on the intents guests already use. Fix the ones that fail and put the hours back on staff.</dd>
+              <dt>Action</dt><dd>Double down on the intents guests already use. Fix the ones that fail, and keep booking and dining requests moving to the right team.</dd>
               <dt>Output</dt><dd>Dashboard, PPTX</dd>
             </dl>
           </article>
@@ -402,7 +404,7 @@
             <p>How many labor hours no longer need a bilingual staff member?</p>
             <dl>
               <dt>Return</dt><dd>The labor hours the device already covers, by language and by hour.</dd>
-              <dt>Action</dt><dd>Place devices where those languages and hours actually peak.</dd>
+              <dt>Action</dt><dd>Place devices where those languages and hours actually peak. Write the answers guests still need after the first translation.</dd>
               <dt>Output</dt><dd>Dashboard, shared view</dd>
             </dl>
           </article>
@@ -442,7 +444,7 @@
     <section id="work">
       <div class="wrap">
         <div class="eyebrow">03 / Case studies</div>
-        <h2>The question. Then how the number is built.</h2>
+        <h2>The question. Then the number. Then the next move.</h2>
         <p class="intro">Each case starts with the question a leader has to answer. Then the metric, the data quality behind it, the build, the decision it supports, and the output.</p>
 
         <article class="case featured">
@@ -456,6 +458,7 @@
                 <dt>Data quality</dt><dd>Calls that are too short, invalid, or a wrong number never enter either KPI. Internal staff calls stay out too.</dd>
                 <dt>Build</dt><dd>Raw call recordings are transcribed, classified against one taxonomy, and stored once. Every output reads that same number.</dd>
                 <dt>Decision</dt><dd>Whether to adopt the agent, and which system to connect next. With no system connected, it answers FAQ. Each system connected after that, starting with task management, raises the rate.</dd>
+                <dt>When the rate is modest</dt><dd>The FAQ baseline can be a small share of calls. The same report still names the openings that remain: the hour the desk is overloaded, the booking that needs a callback, and the add-on the guest already asked about. Each opening becomes the next operating move.</dd>
                 <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
               </dl>
             </div>
@@ -507,7 +510,7 @@
               <dl>
                 <dt>Metric</dt><dd>Hours saved: the labor guests cover themselves. Page scans and chatbot answers show the demand behind it. Test traffic stays out.</dd>
                 <dt>Build</dt><dd>Web events and chat logs feed one dashboard. The monthly PDF is rendered from that same page.</dd>
-                <dt>Decision</dt><dd>Which questions to answer next, and which hours to staff. Demand climbs through the evening.</dd>
+                <dt>Decision</dt><dd>Which questions to answer next, which add-on to put on the page, and which hours to staff. Demand climbs through the evening.</dd>
                 <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
               </dl>
             </div>
@@ -586,8 +589,8 @@
     <section id="engineering">
       <div class="wrap">
         <div class="eyebrow">04 / Engineering</div>
-        <h2>So a leader can trust the number.</h2>
-        <p class="intro">The report is only useful if the batch finishes and the label is the one the taxonomy allows.</p>
+        <h2>So a leader can trust the number, then act on it.</h2>
+        <p class="intro">The briefing is only useful if the batch finishes, the label is the one the taxonomy allows, and the recommendation can be traced to the original conversation and the follow-up.</p>
         <div class="eng">
           <article class="card">
             <h3>The batch finishes</h3>
@@ -599,7 +602,7 @@
           </article>
           <article class="card">
             <h3>The report matches the screen</h3>
-            <p>English, Traditional Chinese, and Japanese. <code>docker compose up</code> runs the API, PostgreSQL, and object storage. A PDF is rendered from the same view the leader already sees.</p>
+            <p>English, Traditional Chinese, and Japanese. <code>docker compose up</code> runs the API, PostgreSQL, and object storage. A PDF is rendered from the same view the leader already sees. A recommendation stays tied to the transcript and the follow-up that closes it.</p>
           </article>
         </div>
       </div>
@@ -624,7 +627,7 @@
           <article class="model">
             <div class="kind">LLM · writing and open questions</div>
             <h3>grok-4.6</h3>
-            <p>Executive summaries, keyword mining, follow-up questions, translation, and guest-message intent.</p>
+            <p>From transcripts, this model writes the opportunity and the next step a leader will take to the meeting. It also handles keyword mining, follow-up questions, translation, and guest-message intent.</p>
           </article>
         </div>
         <div class="stack">
@@ -640,8 +643,8 @@
     <section class="contact" id="contact">
       <div class="wrap">
         <div class="eyebrow">06 / Contact</div>
-        <h2>A report a leader will use.</h2>
-        <p>Open to senior analytics engineering roles that own the path from the data pipeline to an executive-ready report.</p>
+        <h2>A briefing a leader will take to the meeting.</h2>
+        <p>Open to senior analytics engineering roles that own the path from the data pipeline to the operating decision.</p>
         <div class="actions">
           <a class="btn primary" href="https://www.linkedin.com/in/min-wen-hsiao-6b1565209/" rel="noopener">Connect on LinkedIn</a>
         </div>
