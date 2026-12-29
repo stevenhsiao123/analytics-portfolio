@@ -454,7 +454,8 @@
               <p class="ask">Question</p>
               <h3>What share of staff-handled calls, and labor hours, can the AI call agent cover in each scenario?</h3>
               <dl>
-                <dt>Metric</dt><dd>Two KPIs. Automation rate: the share of staff-handled calls the agent covers in each scenario. Hours saved: the labor hours that rate takes off the team. A call counts only when every subtopic on that call is on the scenario’s list.</dd>
+                <dt>Metric</dt><dd>Two KPIs. Automation rate: the share of staff-handled calls the agent covers in each scenario. Hours saved: the labor hours that rate takes off the team.</dd>
+                <dt>Taxonomy and coverage</dt><dd>I design the call tags, then define which tags the AI can handle in each scenario. A call counts toward automation rate only when every tag on that call is on that scenario’s list. The report then shows what the agent can handle, and what still needs a person.</dd>
                 <dt>Data quality</dt><dd>Calls that are too short, invalid, or a wrong number never enter either KPI. Internal staff calls stay out too.</dd>
                 <dt>Build</dt><dd>Raw call recordings are transcribed, classified against one taxonomy, and stored once. Every output reads that same number.</dd>
                 <dt>Decision</dt><dd>Whether to adopt the agent, and which system to connect next. With no system connected, it answers FAQ. Each system connected after that, starting with task management, raises the rate.</dd>
