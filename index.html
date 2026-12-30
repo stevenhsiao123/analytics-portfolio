@@ -457,7 +457,8 @@
                 <dt>Metric</dt><dd>Two KPIs. Automation rate: the share of staff-handled calls the agent covers in each scenario. Hours saved: the labor hours that rate takes off the team.</dd>
                 <dt>Taxonomy and coverage</dt><dd>I design the call tags, then define which tags the AI can handle in each scenario. A call counts toward automation rate only when every tag on that call is on that scenario’s list. The report then shows what the agent can handle, and what still needs a person.</dd>
                 <dt>Data quality</dt><dd>Calls that are too short, invalid, or a wrong number never enter either KPI. Internal staff calls stay out too.</dd>
-                <dt>Build</dt><dd>Raw call recordings are transcribed, classified against one taxonomy, and stored once. Every output reads that same number.</dd>
+                <dt>Source</dt><dd>Raw call recordings.</dd>
+                <dt>Build</dt><dd>Recordings are transcribed, classified against one taxonomy, and stored once. Every output reads that same number.</dd>
                 <dt>Decision</dt><dd>Whether to adopt the agent, and which system to connect next. With no system connected, it answers FAQ. Each system connected after that, starting with task management, raises the rate.</dd>
                 <dt>When the rate is modest</dt><dd>The FAQ baseline can be a small share of calls. The same report still names the openings that remain: the hour the desk is overloaded, the booking that needs a callback, and the add-on the guest already asked about. Each opening becomes the next operating move.</dd>
                 <dt>Output</dt><dd>Dashboard, PDF, Excel</dd>
@@ -510,7 +511,8 @@
               <h3>How many labor hours never reach the desk?</h3>
               <dl>
                 <dt>Metric</dt><dd>Hours saved: the labor guests cover themselves. Page scans and chatbot answers show the demand behind it. Test traffic stays out.</dd>
-                <dt>Build</dt><dd>Web events and chat logs feed one dashboard. The monthly PDF is rendered from that same page.</dd>
+                <dt>Source</dt><dd>Guest web events and chat logs are ingested from OpenSearch into MySQL. In-room dining orders are ingested from the order API. The imported revenue sheet is the fallback source when a hotel menu is unavailable.</dd>
+                <dt>Build</dt><dd>The dashboard and the monthly PDF read the same MySQL tables.</dd>
                 <dt>Decision</dt><dd>Which questions to answer next, which add-on to put on the page, and which hours to staff. Demand climbs through the evening.</dd>
                 <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
               </dl>
@@ -545,7 +547,7 @@
               <p class="mock-note">Illustration of the monthly report. The figures are sample data, not client results.</p>
             </div>
           </div>
-          <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Playwright</span><span class="tag">Monthly PDF</span></div>
+          <div class="tags"><span class="tag">OpenSearch</span><span class="tag">MySQL</span><span class="tag">Google Sheets</span><span class="tag">Order API</span><span class="tag">Playwright</span><span class="tag">Monthly PDF</span></div>
         </article>
 
         <div class="case-grid">
