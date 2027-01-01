@@ -322,7 +322,7 @@
         <div>
           <div class="eyebrow">Senior analytics engineer</div>
           <h1>From the data pipeline<br><em>to the operating decision.</em></h1>
-          <p class="lede">I’m Min-Wen Hsiao, a senior analytics engineer. I build the whole path, from the data pipeline to the reports a leader can act on: a dashboard, a PDF, Excel, or slides. That includes the question, the measure that answers it, and the most efficient, cost-effective AI model for each step. For every product, those reports say what is happening now, what can still be improved, and what to do next. When a client signs in to a dashboard, that login sees only its own properties.</p>
+          <p class="lede">I’m Min-Wen Hsiao, a senior analytics engineer. I build the whole path, from the data pipeline to the reports a leader can act on: a dashboard, a PDF, Excel, or slides. That includes the question, the measure that answers it, and the most efficient, cost-effective AI model for each step. For every product, those reports say what is happening now, what can still be improved, and what to do next. I own that path myself, from the source data to the report a leader uses. The work is operating analytics: a question, a measure, a pipeline, and the next move. When a client signs in to a dashboard, that login sees only its own properties.</p>
           <div class="actions">
             <a class="btn primary" href="#work">View the work</a>
             <a class="btn secondary" href="https://www.linkedin.com/in/min-wen-hsiao-6b1565209/" rel="noopener">LinkedIn</a>
@@ -350,10 +350,10 @@
           </div>
         </div>
         <ol class="skill-rail">
-          <li><span class="n">01</span><b>Metric design</b><p>Turn a business question into a measure the pipeline can compute and a leader can act on. Example: automation rate and labour hours saved, counted per call.</p><p class="ex">KPI design · grain · definition</p></li>
-          <li><span class="n">02</span><b>Data pipelines</b><p>Raw call recording audio, BigQuery, OpenSearch, MySQL, SQL Server, and Google Sheets into one model.</p><p class="ex">End-to-end ETL · source to model</p></li>
+          <li><span class="n">01</span><b>Metric design</b><p>Turn a business question into a measure the pipeline can compute and a leader can act on. Example: automation rate and labour hours saved, counted per unit of work.</p><p class="ex">KPI design · grain · definition</p></li>
+          <li><span class="n">02</span><b>Data pipelines</b><p>Operational source data, BigQuery, OpenSearch, MySQL, SQL Server, and Google Sheets into one model.</p><p class="ex">End-to-end ETL · source to model</p></li>
           <li><span class="n">03</span><b>Cost-effective AI</b><p>openai-realtime-stt, gpt-4.1-mini, and grok-4.6. The most efficient one for each step.</p><p class="ex">Model fit · volume · cost</p></li>
-          <li><span class="n">04</span><b>Data quality</b><p>For example, if a sync stops and runs again, the same record is updated, not counted twice. Test traffic and test data never become guest demand.</p><p class="ex">Counted once · test traffic and test data stay out</p></li>
+          <li><span class="n">04</span><b>Data quality</b><p>For example, if a sync stops and runs again, the same record is updated, not counted twice. Test traffic and test data never become real demand.</p><p class="ex">Counted once · test traffic and test data stay out</p></li>
           <li><span class="n">05</span><b>Executive reports</b><p>An executive briefing, produced automatically: current state, opportunity, routing, and the next step.</p><p class="ex">Dashboard · PDF · Excel · PPTX</p></li>
         </ol>
       </div>
@@ -365,10 +365,10 @@
         <h2>The product starts with the decision a leader has to make.</h2>
         <p class="intro">I choose which operational problem gets a product, which field is allowed to become a number, which AI model is most efficient and cost-effective, which page a manager can act on, and which data a signed-in user is allowed to see.</p>
         <div class="decisions">
-          <article class="decision"><b>Which question gets a product</b><span>A product exists only when a leader can act on the answer. Calls, guest web, the voice assistant, the translator, and the knowledge dashboard each get one question, and they share one reporting layer.</span></article>
-          <article class="decision"><b>Which field becomes a column</b><span>Voice-assistant events arrive in OpenSearch with the intent payload as JSON. I promote hotel, date, event type, and category into MySQL columns, so a leader filters the dashboard with an ordinary query.</span></article>
+          <article class="decision"><b>Which question gets a product</b><span>A product exists only when a leader can act on the answer. The operating products each get one question, and they share one reporting layer.</span></article>
+          <article class="decision"><b>Which field becomes a column</b><span>Voice-assistant events arrive in OpenSearch with the intent payload as JSON. I promote site, date, event type, and category into MySQL columns, so a leader filters the dashboard with an ordinary query.</span></article>
           <article class="decision"><b>Which AI model is most efficient</b><span>Audio goes to a speech model. Every-call classification uses the smaller model, because the answer is a fixed schema and the volume is high. Writing a leader will read stays on the stronger model.</span></article>
-          <article class="decision"><b>Which report they can act on</b><span>One metric definition feeds the dashboard, the PDF, and the slides. The page a leader opens answers three things: what the phones are busy with, where revenue or labor hours are leaking, and what to do in the first week after the agent goes live.</span></article>
+          <article class="decision"><b>Which report they can act on</b><span>One metric definition feeds the dashboard, the PDF, and the slides. The page a leader opens answers three things: what the operation is busy with, where revenue or labor hours are leaking, and what to do in the first week after a new system goes live.</span></article>
           <article class="decision wide"><b>Which data a user can see</b><span>A client dashboard is useful only when each login sees its own properties. The user signs in with the account they already have. The server decides the scope, and the page reads what the server returns. Scope follows that upstream account, and a failed check shows no data.</span></article>
         </div>
       </div>
@@ -378,7 +378,7 @@
       <div class="wrap">
         <div class="eyebrow">02 / Platform</div>
         <h2>Operational efficiency. Then the revenue still on the table.</h2>
-        <p class="intro">Each review opens with where labor hours and bookings are going today. The next line is the move that recovers the following block of hours, or the booking that would otherwise be lost.</p>
+        <p class="intro">Each review opens with where labor hours and bookings are going today. The next line is the move that recovers the following block of hours, or the booking that would otherwise be lost. The work below comes from hotel operations. The same path applies to other operating teams.</p>
 
         <div class="products">
           <article class="product">
@@ -454,7 +454,7 @@
       <div class="wrap">
         <div class="eyebrow">03 / Case studies</div>
         <h2>The question. Then the number. Then the next move.</h2>
-        <p class="intro">Each case starts with the question a leader has to answer. Then the metric, the data quality behind it, the build, the decision it supports, and the output. Where a client uses the product, the case also says who is allowed to see the data.</p>
+        <p class="intro">Each case starts with the question a leader has to answer. Then the metric, the data quality behind it, the build, the decision it supports, and the output. Where a client uses the product, the case also says who is allowed to see the data. The work below comes from hotel operations. The same path applies to other operating teams.</p>
 
         <article class="case featured">
           <div class="case-top">
