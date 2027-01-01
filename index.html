@@ -162,6 +162,8 @@
     .decision b { display: block; margin-bottom: 6px; }
     .decision span { color: var(--muted); font-size: .95rem; }
     .case.report { background: #f4faf6; border-color: #cfe3d6; }
+    .case.access { background: #f3f6fb; border-color: #d3dcea; margin-top: 18px; }
+    .decision.wide { grid-column: 1 / -1; }
     .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .case-grid .case { margin-top: 0; display: flex; flex-direction: column; }
     .case-grid .case:nth-child(1) { background: var(--blue-soft); border-color: #cfdaf0; }
@@ -200,10 +202,16 @@
     .hours i.peak { background: #2e9e6b; }
     .axis { display: flex; justify-content: space-between; font-size: .66rem; color: var(--muted); margin-top: 4px; }
     .mock.guest .hbar span:nth-child(2) i { background: #2e9e6b; }
+    .mock.access { border-color: #d3dcea; }
+    .mock.access .hours i { background: #b7c6e0; }
+    .mock.access .hours i.peak { background: #4f62c9; }
+    .mock.access .hbar span:nth-child(2) i { background: #4f62c9; }
+    .scope { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .74rem; color: var(--muted); }
+    .scope b { color: var(--navy); font-weight: 750; }
     .mock-note { font-size: .82rem; color: var(--muted); margin-top: 12px; }
 
     /* Engineering */
-    .eng { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+    .eng { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 40px; }
     .eng .card { border-top: 3px solid var(--navy); }
     .eng .card h3 { margin-top: 0; }
     .eng .card code { font: 600 .84em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #eef2f7; padding: 1px 5px; border-radius: 4px; color: var(--navy); }
@@ -355,12 +363,13 @@
       <div class="wrap">
         <div class="eyebrow">01 / What I decide</div>
         <h2>The product starts with the decision a leader has to make.</h2>
-        <p class="intro">I choose which operational problem gets a product, which field is allowed to become a number, which AI model is most efficient and cost-effective, and which page a manager can act on.</p>
+        <p class="intro">I choose which operational problem gets a product, which field is allowed to become a number, which AI model is most efficient and cost-effective, which page a manager can act on, and which data a signed-in user is allowed to see.</p>
         <div class="decisions">
-          <article class="decision"><b>Which question gets a product</b><span>A product exists only when a leader can act on the answer. Calls, guest web, the voice assistant, and the translator each get one question, and they share one reporting layer.</span></article>
+          <article class="decision"><b>Which question gets a product</b><span>A product exists only when a leader can act on the answer. Calls, guest web, the voice assistant, the translator, and the knowledge dashboard each get one question, and they share one reporting layer.</span></article>
           <article class="decision"><b>Which field becomes a column</b><span>Voice-assistant events arrive in OpenSearch with the intent payload as JSON. I promote hotel, date, event type, and category into MySQL columns, so a leader filters the dashboard with an ordinary query.</span></article>
           <article class="decision"><b>Which AI model is most efficient</b><span>Audio goes to a speech model. Every-call classification uses the smaller model, because the answer is a fixed schema and the volume is high. Writing a leader will read stays on the stronger model.</span></article>
           <article class="decision"><b>Which report they can act on</b><span>One metric definition feeds the dashboard, the PDF, and the slides. The page a leader opens answers three things: what the phones are busy with, where revenue or labor hours are leaking, and what to do in the first week after the agent goes live.</span></article>
+          <article class="decision wide"><b>Which data a user can see</b><span>A client dashboard is useful only when each login sees its own properties. The user signs in with the account they already have. The server decides the scope, and the page reads what the server returns.</span></article>
         </div>
       </div>
     </section>
@@ -445,7 +454,7 @@
       <div class="wrap">
         <div class="eyebrow">03 / Case studies</div>
         <h2>The question. Then the number. Then the next move.</h2>
-        <p class="intro">Each case starts with the question a leader has to answer. Then the metric, the data quality behind it, the build, the decision it supports, and the output.</p>
+        <p class="intro">Each case starts with the question a leader has to answer. Then the metric, the data quality behind it, the build, the decision it supports, and the output. Where a client uses the product, the case also says who is allowed to see the data.</p>
 
         <article class="case featured">
           <div class="case-top">
@@ -577,6 +586,54 @@
           </article>
         </div>
 
+        <article class="case access">
+          <div class="case-top">
+            <div>
+              <div class="eyebrow">Case study 05 · Knowledge dashboard</div>
+              <p class="ask">Question</p>
+              <h3>Is the knowledge base getting healthier, and which property needs attention?</h3>
+              <dl>
+                <dt>Metric</dt><dd>Published knowledge, coverage rate, health score, and unresolved issues. One row per property per day. Reference count is the cumulative total through that day.</dd>
+                <dt>Source</dt><dd>Daily snapshot of the knowledge API. The API returns the current state only.</dd>
+                <dt>Build</dt><dd>A daily job signs in, pulls each property, and upserts the snapshot into MySQL. The dashboard reads MySQL. A rerun on the same day updates that day’s row.</dd>
+                <dt>Data quality</dt><dd>A missing snapshot day stays missing. Reference count is labeled as cumulative, so the trend is read as the total through that day.</dd>
+                <dt>Access</dt><dd>External users sign in with the same account they already use. The upstream token stays on the server. The API returns only the properties that login is allowed to read. The page cannot ask for a wider scope.</dd>
+                <dt>Decision</dt><dd>Which property’s coverage or unresolved issues moved, and where the knowledge team should look first.</dd>
+                <dt>Output</dt><dd>Authenticated dashboard</dd>
+              </dl>
+            </div>
+            <div>
+              <div class="mock access" role="img" aria-label="Illustration of the knowledge dashboard with sample data: coverage, health score, open issues, a coverage trend, and the two properties in this login’s view">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Knowledge dashboard · Daily snapshot</span><span class="sample">Sample data</span></div>
+                <div class="mock-body">
+                  <div class="scope"><span>Signed in · <b>2 properties in view</b></span><span>Scope set by the server</span></div>
+                  <div class="kpis">
+                    <div class="kpi"><small>Coverage</small><b>87%</b></div>
+                    <div class="kpi"><small>Health score</small><b>84</b></div>
+                    <div class="kpi"><small>Open issues</small><b>12</b></div>
+                  </div>
+                  <div class="panel">
+                    <small>Coverage over 14 days</small>
+                    <div class="hours">
+                      <i style="height:62%"></i><i style="height:64%"></i><i style="height:63%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:67%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:74%"></i><i style="height:73%"></i><i style="height:78%"></i><i style="height:81%"></i><i class="peak" style="height:84%"></i><i class="peak" style="height:87%"></i>
+                    </div>
+                    <div class="axis"><span>Day 1</span><span>Day 7</span><span>Day 14</span></div>
+                  </div>
+                  <div class="panel">
+                    <small>Properties this login can read</small>
+                    <div class="hbars">
+                      <div class="hbar"><span>Property A</span><span><i style="width:91%"></i></span><span>91%</span></div>
+                      <div class="hbar"><span>Property B</span><span><i style="width:83%"></i></span><span>83%</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mock-note">Illustration of the authenticated dashboard. The figures are sample data, not client results.</p>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">Daily snapshot</span><span class="tag">MySQL</span><span class="tag">Same-account login</span><span class="tag">Role-based access</span><span class="tag">Trend</span></div>
+        </article>
+
         <div class="also">
           <h4>Also shipped</h4>
           <ul>
@@ -593,7 +650,7 @@
       <div class="wrap">
         <div class="eyebrow">04 / Engineering</div>
         <h2>So a leader can trust the number, then act on it.</h2>
-        <p class="intro">The briefing is only useful if the batch finishes, the label is the one the taxonomy allows, and the recommendation can be traced to the original conversation and the follow-up.</p>
+        <p class="intro">The report is only useful if the batch finishes, the label is the one the taxonomy allows, the recommendation can be traced to the original conversation, and a client sees only the data that login is allowed to read.</p>
         <div class="eng">
           <article class="card">
             <h3>The batch finishes</h3>
@@ -606,6 +663,10 @@
           <article class="card">
             <h3>The report matches the screen</h3>
             <p>English, Traditional Chinese, and Japanese. <code>docker compose up</code> runs the API, PostgreSQL, and object storage. A PDF is rendered from the same view the leader already sees. A recommendation stays tied to the transcript and the follow-up that closes it.</p>
+          </article>
+          <article class="card">
+            <h3>Each user sees only their data</h3>
+            <p>External users sign in with the account they already have. The server checks that login, keeps the upstream token off the page, and returns only the properties that role is allowed to read.</p>
           </article>
         </div>
       </div>
