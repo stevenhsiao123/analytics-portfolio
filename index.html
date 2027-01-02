@@ -163,6 +163,7 @@
     .decision span { color: var(--muted); font-size: .95rem; }
     .decision .ex { display: block; margin-top: 10px; color: var(--ink); font-size: .9rem; }
     .case.report { background: #f4faf6; border-color: #cfe3d6; }
+    .case.voice { background: var(--blue-soft); border-color: #cfdaf0; }
     .case.access { background: #f3f6fb; border-color: #d3dcea; margin-top: 18px; }
     .decision.wide { grid-column: 1 / -1; }
     .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -203,6 +204,9 @@
     .hours i.peak { background: #2e9e6b; }
     .axis { display: flex; justify-content: space-between; font-size: .66rem; color: var(--muted); margin-top: 4px; }
     .mock.guest .hbar span:nth-child(2) i { background: #2e9e6b; }
+    .mock.voice { border-color: #cfdaf0; }
+    .mock.voice .hbar { grid-template-columns: 118px 1fr 36px; }
+    .mock.voice .hbar span:nth-child(2) i { background: #4f62c9; }
     .mock.access { border-color: #d3dcea; }
     .mock.access .hours i { background: #b7c6e0; }
     .mock.access .hours i.peak { background: #4f62c9; }
@@ -500,32 +504,66 @@
           <div class="tags"><span class="tag">OpenSearch</span><span class="tag">MySQL</span><span class="tag">Google Sheets</span><span class="tag">Order API</span><span class="tag">Playwright</span><span class="tag">Monthly PDF</span></div>
         </article>
 
-        <div class="case-grid">
-          <article class="case">
-            <div class="eyebrow">Case study 03 · Voice assistant</div>
-            <p class="ask">Question</p>
-            <h3>How many labor hours never become a call?</h3>
-            <dl>
-              <dt>Metric</dt><dd>Labor hours saved per stay. Usage is counted against the rooms activated in the same year.</dd>
-              <dt>Build</dt><dd>The intent payload arrives as JSON. I flatten it into columns, so the dashboard and the PPTX use the same filter.</dd>
-              <dt>Decision</dt><dd>Which intents to promote, and which failing ones to fix first.</dd>
-              <dt>Output</dt><dd>Dashboard, PPTX</dd>
-            </dl>
-            <div class="tags"><span class="tag">OpenSearch</span><span class="tag">MySQL</span><span class="tag">KPI definition</span><span class="tag">PPTX</span></div>
-          </article>
-          <article class="case">
-            <div class="eyebrow">Case study 04 · Translator and chat</div>
-            <p class="ask">Question</p>
-            <h3>How many labor hours no longer need a bilingual staff member?</h3>
-            <dl>
-              <dt>Metric</dt><dd>Labor hours the device covers, by language and by hour.</dd>
-              <dt>Build</dt><dd>grok-4.6 files each conversation under one fixed category, with the guest’s need first.</dd>
-              <dt>Decision</dt><dd>Where to place devices, and which answers to write next.</dd>
-              <dt>Output</dt><dd>Dashboard, shared view</dd>
-            </dl>
-            <div class="tags"><span class="tag">grok-4.6</span><span class="tag">13 categories</span><span class="tag">Content backlog</span></div>
-          </article>
-        </div>
+        <article class="case voice">
+          <div class="case-top">
+            <div>
+              <div class="eyebrow">Case study 03 · Voice assistant</div>
+              <p class="ask">Question</p>
+              <h3>How much of each stay does the voice assistant already cover, and which service should connect next?</h3>
+              <dl>
+                <dt>Metric</dt><dd>Active room-nights: a room that used the assistant that night. Interactions: the uses on those nights. Potential calls avoided: questions and room requests the assistant already handled, estimated as calls that did not need the desk. Usage is also split into operations, dining reach, and in-room experience.</dd>
+                <dt>Data quality</dt><dd>A scan with no room and no date stays out of the room-night count. A knowledge gap is counted only when the reply shows the answer was missing.</dd>
+                <dt>Source</dt><dd>Voice-assistant events are ingested from OpenSearch into MySQL. The nested intent payload is flattened into columns.</dd>
+                <dt>Build</dt><dd>The dashboard and the PPTX read the same MySQL tables, so both use the same filter.</dd>
+                <dt>Decision</dt><dd>Whether the usage supports keeping or adopting the assistant, and which move comes next: fill the knowledge gaps, turn room requests into work orders, or carry dining taps through to a booking.</dd>
+                <dt>Output</dt><dd>Dashboard, PPTX</dd>
+              </dl>
+            </div>
+            <div>
+              <div class="mock voice" role="img" aria-label="Illustration of the voice assistant usage report with sample data: active room-nights, interactions, potential calls avoided, usage by value, and requests that still need a person">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Voice assistant · Usage report</span><span class="sample">Sample data</span></div>
+                <div class="mock-body">
+                  <div class="kpis">
+                    <div class="kpi"><small>Room-nights</small><b>2,140</b></div>
+                    <div class="kpi"><small>Interactions</small><b>48.6k</b></div>
+                    <div class="kpi"><small>Calls avoided</small><b>710</b></div>
+                  </div>
+                  <div class="panel">
+                    <small>Usage by value</small>
+                    <div class="hbars">
+                      <div class="hbar"><span>In-room experience</span><span><i style="width:100%"></i></span><span>64%</span></div>
+                      <div class="hbar"><span>Operations</span><span><i style="width:53%"></i></span><span>22%</span></div>
+                      <div class="hbar"><span>Dining reach</span><span><i style="width:34%"></i></span><span>14%</span></div>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <small>Still needs a person</small>
+                    <div class="hbars">
+                      <div class="hbar"><span>Amenity delivery</span><span><i style="width:100%"></i></span><span>36%</span></div>
+                      <div class="hbar"><span>Housekeeping</span><span><i style="width:67%"></i></span><span>24%</span></div>
+                      <div class="hbar"><span>Wi-Fi setup</span><span><i style="width:50%"></i></span><span>18%</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mock-note">Illustration of the usage report. The figures are sample data, not client results.</p>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">OpenSearch</span><span class="tag">MySQL</span><span class="tag">Active room-night</span><span class="tag">PPTX</span></div>
+        </article>
+
+        <article class="case">
+          <div class="eyebrow">Case study 04 · Translator and chat</div>
+          <p class="ask">Question</p>
+          <h3>How many labor hours no longer need a bilingual staff member?</h3>
+          <dl>
+            <dt>Metric</dt><dd>Labor hours the device covers, by language and by hour.</dd>
+            <dt>Build</dt><dd>grok-4.6 files each conversation under one fixed category, with the guest’s need first.</dd>
+            <dt>Decision</dt><dd>Where to place devices, and which answers to write next.</dd>
+            <dt>Output</dt><dd>Dashboard, shared view</dd>
+          </dl>
+          <div class="tags"><span class="tag">grok-4.6</span><span class="tag">13 categories</span><span class="tag">Content backlog</span></div>
+        </article>
 
         <article class="case access">
           <div class="case-top">
