@@ -161,6 +161,7 @@
     .decision { background: #fff; border: 1px solid #c9dedd; padding: 22px; }
     .decision b { display: block; margin-bottom: 6px; }
     .decision span { color: var(--muted); font-size: .95rem; }
+    .decision .ex { display: block; margin-top: 10px; color: var(--ink); font-size: .9rem; }
     .case.report { background: #f4faf6; border-color: #cfe3d6; }
     .case.access { background: #f3f6fb; border-color: #d3dcea; margin-top: 18px; }
     .decision.wide { grid-column: 1 / -1; }
@@ -365,10 +366,10 @@
         <h2>The product starts with the decision a leader has to make.</h2>
         <p class="intro">Each product starts with four decisions: which question is worth answering, which measure is allowed to become a number, which report a leader can act on, and which data a signed-in user is allowed to see.</p>
         <div class="decisions">
-          <article class="decision"><b>Which question gets a product</b><span>A product is built only when a leader can act on the answer. Each operating product answers one question, and the products share one reporting layer.</span></article>
-          <article class="decision"><b>Which measure becomes a number</b><span>A field becomes a metric only after the definition is fixed: what is counted, at what grain, and what stays out. The pipeline then computes that definition.</span></article>
-          <article class="decision"><b>Which report a leader can act on</b><span>One metric definition feeds the dashboard, the PDF, Excel, and the slides. The report states the current state, the business opportunity, and the next operating move.</span></article>
-          <article class="decision"><b>Which data a login can see</b><span>A client dashboard shows only the properties that login can already read. The server sets that scope. A failed check returns no data.</span></article>
+          <article class="decision"><b>Which question gets a product</b><span>A product is built only when a leader can act on the answer. Each operating product answers one question, and the products share one reporting layer.</span><span class="ex">Example: call analysis asks which calls the agent can take. Guest page asks which questions never reach the desk. The voice assistant asks which in-room requests never become a call.</span></article>
+          <article class="decision"><b>Which measure becomes a number</b><span>A field becomes a metric only after the definition is fixed: what is counted, at what grain, and what stays out. The pipeline then computes that definition.</span><span class="ex">Example: a call counts only when it is valid, and staff calls stay out. Guest-page hours saved count the labor a guest covers, and test traffic stays out. Voice-assistant usage is counted per active room-night.</span></article>
+          <article class="decision"><b>Which report a leader can act on</b><span>One metric definition feeds the dashboard, the PDF, Excel, and the slides. The report states the current state, the business opportunity, and the next operating move.</span><span class="ex">Example: the call report names the busiest hour and the booking that needs a callback. The guest-page report names the question to answer next. The voice-assistant report names the knowledge gap and the request that still needs a person.</span></article>
+          <article class="decision"><b>Which data a login can see</b><span>A client dashboard shows only the properties that login can already read. The server sets that scope. A failed check returns no data.</span><span class="ex">Example: the knowledge dashboard shows a login only the properties already on that account.</span></article>
         </div>
       </div>
     </section>
@@ -390,7 +391,7 @@
             </dl>
           </article>
           <article class="product">
-            <h3>Guest web</h3>
+            <h3>Guest page</h3>
             <p>How many labor hours never reach the desk?</p>
             <dl>
               <dt>Return</dt><dd>The labor hours guests already cover themselves, across scans, requests, orders, and answers.</dd>
@@ -514,20 +515,20 @@
         <article class="case report">
           <div class="case-top">
             <div>
-              <div class="eyebrow">Case study 02 · Guest web</div>
+              <div class="eyebrow">Case study 02 · Guest page</div>
               <p class="ask">Question</p>
               <h3>How many labor hours never reach the desk?</h3>
               <dl>
                 <dt>Metric</dt><dd>Hours saved: the labor guests cover themselves. Page scans and chatbot answers show the demand behind it. Test traffic stays out.</dd>
-                <dt>Source</dt><dd>Guest web events and chat logs are ingested from OpenSearch into MySQL. In-room dining orders are ingested from the order API. The imported revenue sheet is the fallback source when a hotel menu is unavailable.</dd>
+                <dt>Source</dt><dd>Guest page events and chat logs are ingested from OpenSearch into MySQL. In-room dining orders are ingested from the order API. The imported revenue sheet is the fallback source when a hotel menu is unavailable.</dd>
                 <dt>Build</dt><dd>The dashboard and the monthly PDF read the same MySQL tables.</dd>
                 <dt>Decision</dt><dd>Which questions to answer next, which add-on to put on the page, and which hours to staff. Demand climbs through the evening.</dd>
                 <dt>Output</dt><dd>Dashboard, monthly PDF</dd>
               </dl>
             </div>
             <div>
-              <div class="mock guest" role="img" aria-label="Illustration of the guest web monthly report with sample data: hours saved, demand by hour, and the questions guests ask most">
-                <div class="mock-bar"><i></i><i></i><i></i><span>Guest web · Monthly report</span><span class="sample">Sample data</span></div>
+              <div class="mock guest" role="img" aria-label="Illustration of the guest page monthly report with sample data: hours saved, demand by hour, and the questions guests ask most">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Guest page · Monthly report</span><span class="sample">Sample data</span></div>
                 <div class="mock-body">
                   <div class="kpis">
                     <div class="kpi"><small>Hours saved</small><b>42h</b></div>
