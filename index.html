@@ -127,7 +127,7 @@
     .case dl + p { margin-top: 16px; color: var(--muted); }
 
     /* Architecture */
-    .arch { margin-top: 56px; background: var(--navy); color: #fff; padding: 34px; }
+    .arch { background: var(--navy); color: #fff; padding: 34px; }
     .arch-head { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
     .arch-head h3 { font-size: 1.3rem; }
     .arch-head p { color: #b9cadb; font-size: .92rem; }
@@ -357,6 +357,39 @@
         </ol>
       </div>
     </div>
+
+    <section id="flow">
+      <div class="wrap">
+        <div class="arch" role="group" aria-label="How the data moves, from sources to delivery">
+          <div class="arch-head">
+            <h3>How the data moves</h3>
+            <p>One repository, from source to the meeting</p>
+          </div>
+          <div class="flow">
+            <div class="stage">
+              <h4>Sources</h4>
+              <ul><li>Call audio</li><li>Google Sheets</li><li>MySQL · SQL Server</li><li>BigQuery</li><li>OpenSearch</li></ul>
+            </div>
+            <div class="stage">
+              <h4>Ingest</h4>
+              <ul><li>Presigned direct upload</li><li>Reusable sheet presets</li><li>Desktop pipelines</li><li>Scheduled extracts</li></ul>
+            </div>
+            <div class="stage">
+              <h4>Process</h4>
+              <ul><li>Speech-to-text</li><li>LLM classification</li><li>Flatten nested JSON</li><li>Metric tables</li></ul>
+            </div>
+            <div class="stage">
+              <h4>Store</h4>
+              <ul><li>PostgreSQL</li><li>S3-compatible storage</li><li>Durable job state</li><li>Label edit history</li></ul>
+            </div>
+            <div class="stage">
+              <h4>Deliver</h4>
+              <ul><li>Dashboards</li><li>PDF · PPTX · Excel</li><li>View-only share links</li><li>Daily email</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="work">
       <div class="wrap">
